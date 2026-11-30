@@ -49,6 +49,8 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <!-- HTML2PDF CDN -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<!-- XLSX (EXCEL) CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <style>
 :root {
@@ -59,17 +61,17 @@
     --border-color: #e2e8f0;
     --input-bg: #ffffff;
     --draft-bg: #f8fafc;
-    --bottom-bg: rgba(255, 255, 255, 0.94);
-    --sales-btns-bg: rgba(241, 245, 249, 0.95);
+    --bottom-bg: #ffffff;
+    --sales-btns-bg: #f1f5f9;
     --compact-bg: #f1f5f9;
     --login-bg: linear-gradient(135deg, #f8fafc, #e2e8f0);
-    --login-panel-bg: rgba(255, 255, 255, 0.88);
+    --login-panel-bg: rgba(255, 255, 255, 0.92);
     --login-panel-border: rgba(34, 197, 94, 0.35);
     --login-text: #0f172a;
     --login-subtext: rgba(15, 23, 42, 0.6);
 }
 
-body.dark-mode {
+html.dark-mode, body.dark-mode {
     --bg-main: #090d16;
     --bg-card: #1e293b;
     --text-main: #f8fafc;
@@ -77,11 +79,11 @@ body.dark-mode {
     --border-color: #334155;
     --input-bg: #0f172a;
     --draft-bg: #0f172a;
-    --bottom-bg: rgba(15, 23, 42, 0.94);
-    --sales-btns-bg: rgba(15, 23, 42, 0.95);
+    --bottom-bg: #0f172a;
+    --sales-btns-bg: #0f172a;
     --compact-bg: #0f172a;
     --login-bg: linear-gradient(135deg, #090d16, #131c2e);
-    --login-panel-bg: rgba(15, 23, 42, 0.78);
+    --login-panel-bg: rgba(15, 23, 42, 0.88);
     --login-panel-border: rgba(34, 197, 94, 0.35);
     --login-text: white;
     --login-subtext: rgba(255, 255, 255, 0.6);
@@ -89,7 +91,8 @@ body.dark-mode {
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
 input, textarea, select { user-select: auto !important; }
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg-main); color: var(--text-main); touch-action: manipulation; transition: background 0.3s, color 0.3s; }
+html { background: var(--bg-main); min-height: 100%; overflow-x: hidden; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg-main); color: var(--text-main); min-height: 100%; overflow-x: hidden; touch-action: manipulation; transition: background 0.3s, color 0.3s; }
 
 /* GİRİŞ EKRANI VE İÇTEN PARLAMA EFEKTLERİ */
 @keyframes brandInnerGlow {
@@ -135,7 +138,7 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ar
     animation: ambientAura 4s ease-in-out infinite;
 }
 
-.glass-panel { position: relative; z-index: 1; background: var(--login-panel-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--login-panel-border); padding: 30px 25px; border-radius: 24px; width: 100%; max-width: 400px; text-align: center; color: var(--login-text); display: none; transition: background 0.3s, color 0.3s; animation: panelBreathGlow 3.6s ease-in-out infinite; }
+.glass-panel { position: relative; z-index: 1; background: var(--login-panel-bg); border: 1px solid var(--login-panel-border); padding: 30px 25px; border-radius: 24px; width: 100%; max-width: 400px; text-align: center; color: var(--login-text); display: none; transition: background 0.3s, color 0.3s; animation: panelBreathGlow 3.6s ease-in-out infinite; }
 .glass-panel.active { display: block; }
 
 .brand-title {
@@ -207,14 +210,14 @@ body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); borde
 .arrow-icon { color: #22c55e; font-size: 18px; font-weight: bold; }
 
 /* MODAL YAPI */
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 100000; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: none; justify-content: center; align-items: center; z-index: 100000; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
 .modal-overlay.active { display: flex; }
 .modal-panel { padding: 30px 25px; margin: 0; position: relative; animation: none; border-color: var(--border-color); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); }
 .modal-panel p { color: var(--text-muted); font-size: 15px; margin-bottom: 15px; line-height: 1.5; }
 
 /* ANA UYGULAMA */
-#appContainer { display: none; }
-.app { max-width: 650px; margin: auto; min-height: 100vh; padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px)); }
+#appContainer { display: none; background: var(--bg-main); min-height: 100vh; }
+.app { max-width: 650px; margin: auto; min-height: 100vh; padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px)); background: var(--bg-main); }
 .header { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: calc(28px + env(safe-area-inset-top, 0px)) 20px 24px; border-radius: 0 0 28px 28px; box-shadow: 0 8px 30px rgba(15,23,42,.2); position: relative;}
 .header-top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
 .header-actions { display: flex; gap: 8px; position: relative; }
@@ -291,20 +294,20 @@ body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); borde
 .history-total { color: #16a34a; font-size: 20px; font-weight: 800; margin-top: 6px; }
 .empty { text-align: center; color: var(--text-muted); padding: 30px 10px; font-size: 14px;}
 
-.fixed-return-btn { position: fixed; bottom: calc(85px + env(safe-area-inset-bottom, 0px)); left: 0; width: 100%; padding: 10px 18px; display: none; justify-content: center; z-index: 95; pointer-events: none; }
+.fixed-return-btn { position: fixed; bottom: calc(85px + env(safe-area-inset-bottom, 0px)); left: 0; width: 100%; padding: 10px 18px; display: none; justify-content: center; z-index: 95; pointer-events: none; transform: translateZ(0); }
 .history.active .fixed-return-btn { display: flex; }
 
 /* SABİT BUTONLAR */
-.fixed-sales-btns { position: fixed; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 0; width: 100%; padding: 12px 18px; background: var(--sales-btns-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 85; display: flex; justify-content: center; border-top: 1px solid var(--border-color); box-shadow: 0 -4px 15px rgba(0,0,0,0.03); }
+.fixed-sales-btns { position: fixed; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 0; width: 100%; padding: 12px 18px; background: var(--sales-btns-bg); z-index: 85; display: flex; justify-content: center; border-top: 1px solid var(--border-color); box-shadow: 0 -4px 15px rgba(0,0,0,0.03); transform: translateZ(0); }
 .fixed-sales-btns-inner { max-width: 650px; width: 100%; display: flex; flex-direction: column; }
 
-.bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; padding: 12px 18px calc(24px + env(safe-area-inset-bottom, 0px)); background: var(--bottom-bg); backdrop-filter: blur(15px); border-top: 1px solid var(--border-color); z-index:90;}
+.bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; padding: 12px 18px calc(24px + env(safe-area-inset-bottom, 0px)); background: var(--bottom-bg); border-top: 1px solid var(--border-color); z-index: 90; transform: translateZ(0); }
 .bottom-content { max-width: 650px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
 .bottom-label { font-size: 13px; color: var(--text-muted); font-weight:bold; }
 .bottom-total { font-size: 22px; font-weight: 900; color: #16a34a; }
 
 /* PDF ÖNİZLEME MODALI */
-#pdfPreviewModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.9); z-index: 200000; display: none; flex-direction: column; }
+#pdfPreviewModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.94); z-index: 200000; display: none; flex-direction: column; }
 #pdfPreviewModal.active { display: flex; }
 .pdf-topbar { background: #0f172a; color: white; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); flex-shrink: 0; }
 .pdf-scroll-area { flex: 1; overflow-y: auto; overflow-x: auto; padding: 20px; -webkit-overflow-scrolling: touch; display: flex; justify-content: center; align-items: flex-start; }
@@ -331,7 +334,8 @@ body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); borde
     <div class="pdf-topbar">
         <button onclick="closePdfModal()" style="background:rgba(255,255,255,0.15); color:white; border:none; padding:10px 14px; border-radius:10px; font-weight:bold; cursor:pointer;">← Kapat</button>
         <div style="display:flex; gap:8px;">
-            <button onclick="downloadPDFFile()" style="background:#22c55e; color:white; border:none; padding:10px 16px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px;">📥 Bilgisayara PDF İndir</button>
+            <button onclick="downloadPDFFile(false)" style="background:#22c55e; color:white; border:none; padding:10px 16px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px;">📥 PDF İndir</button>
+            <button id="pdfShareBtn" onclick="downloadPDFFile(true)" style="background:#3b82f6; color:white; border:none; padding:10px 14px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px; display:none;">📤 Paylaş</button>
         </div>
     </div>
     <div class="pdf-scroll-area">
@@ -461,8 +465,8 @@ body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); borde
                 
                 <div class="fixed-sales-btns" id="salesActionBtns">
                     <div class="fixed-sales-btns-inner">
-                        <button class="btn btn-add" onclick="addProduct()">+ Yeni Ürün Ekle</button>
-                        <button class="btn btn-history" style="margin-bottom:0;" onclick="showHistory()">📅 Geçmiş Günler ve Raporlar</button>
+                        <button type="button" class="btn btn-add" onclick="addProduct()">+ Yeni Ürün Ekle</button>
+                        <button type="button" class="btn btn-history" style="margin-bottom:0;" onclick="showHistory()">📅 Geçmiş Günler ve Raporlar</button>
                     </div>
                 </div>
             </div>
@@ -471,7 +475,7 @@ body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); borde
                 <div style="padding-bottom: 90px;">
                     <div class="section-title">📅 Geçmiş Raporlar ve Dökümler</div>
                     <div style="background: var(--bg-card); padding: 15px; border-radius: 16px; margin-bottom: 15px; border: 1px solid var(--border-color);">
-                        <div style="font-weight: 800; margin-bottom: 10px; font-size: 15px;">📊 Tarih Aralığı Seç ve PDF Al</div>
+                        <div style="font-weight: 800; margin-bottom: 10px; font-size: 15px;">📊 Tarih Aralığı Seç ve Rapor Al</div>
                         <div style="display:flex; gap:10px; margin-bottom:12px;">
                             <div style="flex:1;">
                                 <span class="small-label">Başlangıç</span>
@@ -482,13 +486,13 @@ body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); borde
                                 <input type="date" id="repEnd" class="input" style="padding:10px; font-size:13px;">
                             </div>
                         </div>
-                        <button class="btn btn-pdf" onclick="exportRangePDF()" style="margin-bottom:10px;">📥 Seçili Aralığı PDF İndir</button>
-                        <button class="btn btn-excel" onclick="exportReport('excel', null, null)">📥 Tüm Veriyi Excel Yap</button>
+                        <button type="button" class="btn btn-pdf" onclick="exportRangePDF()" style="margin-bottom:10px;">📥 Seçili Aralığı PDF İndir</button>
+                        <button type="button" class="btn btn-excel" onclick="exportRangeExcel()">📥 Seçili Aralığı Excel İndir</button>
                     </div>
                     <div id="historyList"></div>
                 </div>
                 <div class="fixed-return-btn">
-                    <button class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="showSales()">← Bugüne Dön</button>
+                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="showSales()">← Bugüne Dön</button>
                 </div>
             </div>
         </div>
@@ -511,9 +515,11 @@ function initTheme() {
 
 function setTheme(theme) {
     if (theme === "dark") {
+        document.documentElement.classList.add("dark-mode");
         document.body.classList.add("dark-mode");
         document.body.classList.remove("light-mode");
     } else {
+        document.documentElement.classList.remove("dark-mode");
         document.body.classList.remove("dark-mode");
         document.body.classList.add("light-mode");
     }
@@ -836,12 +842,22 @@ function startApp(company) {
 }
 
 function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
-function formatDate(dateKey) { const [y, m, d] = dateKey.split("-"); return `${d}.${m}.${y}`; }
+function formatDate(dateKey) {
+    if (!dateKey || typeof dateKey !== "string") return "";
+    const parts = dateKey.split("-");
+    if (parts.length === 3) return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    return dateKey;
+}
 
 function normalizeData(data) {
     let isModified = false;
     Object.keys(data).forEach(day => {
-        let dayArray = data[day] || [];
+        let rawDay = data[day];
+        let dayArray = Array.isArray(rawDay) ? rawDay : (rawDay && typeof rawDay === "object" ? Object.values(rawDay) : []);
+        if (!Array.isArray(rawDay)) {
+            data[day] = dayArray;
+            isModified = true;
+        }
         
         if (dayArray.length > 0 && dayArray[0].draft === undefined && dayArray[0].product !== undefined) {
             let migrated = [];
@@ -873,6 +889,7 @@ function normalizeData(data) {
             dayArray.forEach(p => {
                 if (!p.draft) { p.draft = { customer: "", price: "", quantity: 0, unit: "adet", shipping: "", paymentMethod: "nakit" }; isModified = true; }
                 if (!p.transactions) { p.transactions = []; isModified = true; }
+                else if (!Array.isArray(p.transactions)) { p.transactions = Object.values(p.transactions); isModified = true; }
             });
         }
     });
@@ -912,7 +929,17 @@ function addProduct() {
     saveTodaySales(sales);
     document.getElementById("filterInput").value = ""; 
     renderSales();
-    setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 100);
+    requestAnimationFrame(() => {
+        const cards = document.querySelectorAll('#salesList .product-card');
+        const lastCard = cards[cards.length - 1];
+        if (lastCard) {
+            const rect = lastCard.getBoundingClientRect();
+            const safeBottom = window.innerHeight - 190;
+            if (rect.bottom > safeBottom) {
+                window.scrollBy({ top: rect.bottom - safeBottom + 16, behavior: 'auto' });
+            }
+        }
+    });
 }
 
 function deleteProduct(pIndex) {
@@ -1119,7 +1146,7 @@ function renderSales() {
                 <div class="prod-header">
                     <input class="prod-name-input" placeholder="Ürün Adı (Örn: Elma)" value="${escapeHTML(product.name || "")}" 
                         oninput="updateDraft(${pIndex}, 'name', this.value)">
-                    <button class="delete-btn" onclick="deleteProduct(${pIndex})" title="Ürünü Sil">×</button>
+                    <button type="button" class="delete-btn" onclick="deleteProduct(${pIndex})" title="Ürünü Sil">×</button>
                 </div>
 
                 <div class="draft-area">
@@ -1141,21 +1168,21 @@ function renderSales() {
                                     <option value="adet" ${draft.unit !== 'kg' ? 'selected' : ''}>Adet</option>
                                     <option value="kg" ${draft.unit === 'kg' ? 'selected' : ''}>Kg</option>
                                 </select>
-                                <button class="qty-btn" onclick="changeQty(${pIndex}, -1)">-</button>
+                                <button type="button" class="qty-btn" onclick="changeQty(${pIndex}, -1)">-</button>
                                 <input id="qty-input-${pIndex}" class="qty-input" type="number" step="any" min="0" value="${draft.quantity !== undefined ? draft.quantity : 0}" 
                                     oninput="updateDraft(${pIndex}, 'quantity', this.value)">
-                                <button class="qty-btn" onclick="changeQty(${pIndex}, 1)">+</button>
+                                <button type="button" class="qty-btn" onclick="changeQty(${pIndex}, 1)">+</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="sale-row" style="margin-bottom:12px;">
                         <div class="payment-group">
-                            <button class="pay-btn nakit ${draft.paymentMethod !== 'kart' && draft.paymentMethod !== 'veresiye' ? 'active' : ''}" 
+                            <button type="button" class="pay-btn nakit ${draft.paymentMethod !== 'kart' && draft.paymentMethod !== 'veresiye' ? 'active' : ''}" 
                                 onclick="updateDraft(${pIndex}, 'paymentMethod', 'nakit')">💵 Nakit</button>
-                            <button class="pay-btn kart ${draft.paymentMethod === 'kart' ? 'active' : ''}" 
+                            <button type="button" class="pay-btn kart ${draft.paymentMethod === 'kart' ? 'active' : ''}" 
                                 onclick="updateDraft(${pIndex}, 'paymentMethod', 'kart')">💳 Kart</button>
-                            <button class="pay-btn veresiye ${draft.paymentMethod === 'veresiye' ? 'active' : ''}" 
+                            <button type="button" class="pay-btn veresiye ${draft.paymentMethod === 'veresiye' ? 'active' : ''}" 
                                 onclick="updateDraft(${pIndex}, 'paymentMethod', 'veresiye')">📒 Veresiye</button>
                         </div>
                     </div>
@@ -1168,7 +1195,7 @@ function renderSales() {
                         <div class="line-total" id="draft-total-${pIndex}">${money(draftTotal)}</div>
                     </div>
 
-                    <button class="btn-save-tx" onclick="saveTransaction(${pIndex})">SATIŞI KAYDET ✓</button>
+                    <button type="button" class="btn-save-tx" onclick="saveTransaction(${pIndex})">SATIŞI KAYDET ✓</button>
                 </div>
 
                 ${txs.length > 0 ? `
@@ -1260,17 +1287,57 @@ function renderHistory() {
         card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div class="history-date">📅 ${formatDate(day)}</div>
-                <button class="btn-small-pdf" onclick="generatePDF('${day}', '${day}')">📄 PDF Raporu</button>
+                <button type="button" class="btn-small-pdf" onclick="generatePDF('${day}', '${day}')">📄 PDF Raporu</button>
             </div>
             <div class="history-total">${money(dTotal)}</div>
             <div style="margin-top:4px; color:var(--text-muted); font-size:12px; font-weight:600;">Toplam ${txCount} Satış İşlemi</div>
-            <button class="btn-details" onclick="toggleDayDetails('${day}')">Satış Detaylarını Gör ⬇</button>
+            <button type="button" class="btn-details" onclick="toggleDayDetails('${day}')">Satış Detaylarını Gör ⬇</button>
             <div id="det_${day}" style="display:none; margin-top:10px; font-size:13px; background:var(--compact-bg); padding:10px; border-radius:8px;">
                 ${detailsHtml || '<div style="color:var(--text-muted);">Kayıt yok.</div>'}
             </div>
         `;
         historyList.appendChild(card);
     });
+}
+
+function buildReportFileName(ext, startDay, endDay) {
+    const rawName = (activeCompany && activeCompany.name ? activeCompany.name : "CepkasaX").trim();
+    const safeName = rawName.replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, "_");
+    let datePart = "";
+    if (startDay && endDay) {
+        datePart = startDay === endDay ? `_${formatDate(startDay)}` : `_${formatDate(startDay)}-${formatDate(endDay)}`;
+    }
+    return `${safeName}_Satis_Raporu${datePart}.${ext}`;
+}
+
+async function deliverReportFile(blob, fileName, mimeType, forceShare = false) {
+    const file = new File([blob], fileName, { type: mimeType });
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if ((isMobile || forceShare) && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+            await navigator.share({
+                files: [file],
+                title: fileName
+            });
+            return;
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+        }
+    }
+
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.style.display = "none";
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+        if (a.parentNode) document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }, 15000);
 }
 
 function exportRangePDF() {
@@ -1280,6 +1347,16 @@ function exportRangePDF() {
     if (s > e) return alert("Başlangıç tarihi bitişten büyük olamaz!");
     generatePDF(s, e);
 }
+
+function exportRangeExcel() {
+    const s = document.getElementById("repStart").value;
+    const e = document.getElementById("repEnd").value;
+    if (!s || !e) return alert("Lütfen hem başlangıç hem bitiş tarihi seçin!");
+    if (s > e) return alert("Başlangıç tarihi bitişten büyük olamaz!");
+    exportReport('excel', s, e);
+}
+
+let currentPdfRange = { startDay: null, endDay: null };
 
 function closePdfModal() {
     document.getElementById("pdfPreviewModal").classList.remove("active");
@@ -1295,6 +1372,8 @@ function generatePDF(startDay, endDay) {
         days = days.filter(d => d >= startDay && d <= endDay);
         if (days.length === 0) return alert("Seçilen tarih aralığında kayıt bulunamadı!");
     }
+
+    currentPdfRange = { startDay: startDay || null, endDay: endDay || null };
 
     let htmlContent = `
         <div id="pdf-container-element">
@@ -1347,19 +1426,33 @@ function generatePDF(startDay, endDay) {
     htmlContent += `<div style="font-size:16px; font-weight:bold; color:#16a34a; background:#f0fdf4; padding:12px 16px; border-radius:10px; margin-top:25px; border:1px solid #bbf7d0; text-align:right;">Genel Rapor Toplamı: ${money(gTotal)}</div></div>`;
 
     document.getElementById("pdfRenderTarget").innerHTML = htmlContent;
+    const shareBtn = document.getElementById("pdfShareBtn");
+    if (shareBtn) {
+        shareBtn.style.display = (typeof navigator.share === "function") ? "inline-block" : "none";
+    }
     document.getElementById("pdfPreviewModal").classList.add("active");
 }
 
-function downloadPDFFile() {
+function downloadPDFFile(forceShare = false) {
     const element = document.getElementById("pdf-container-element");
+    const fileName = buildReportFileName("pdf", currentPdfRange.startDay, currentPdfRange.endDay);
     const opt = {
         margin:       10,
-        filename:     `${activeCompany.name}_satis_raporu.pdf`,
+        filename:     fileName,
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
         jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
-    html2pdf().from(element).set(opt).save();
+    html2pdf().from(element).set(opt).toPdf().get('pdf').then(function(pdf) {
+        const companyLabel = activeCompany && activeCompany.name ? activeCompany.name : "CepkasaX";
+        pdf.setProperties({
+            title: fileName.replace(/\.pdf$/i, ""),
+            author: companyLabel,
+            creator: companyLabel
+        });
+        const pdfBlob = pdf.output('blob');
+        deliverReportFile(pdfBlob, fileName, 'application/pdf', forceShare);
+    });
 }
 
 function exportReport(type, startDay = null, endDay = null) {
@@ -1368,28 +1461,89 @@ function exportReport(type, startDay = null, endDay = null) {
         let days = Object.keys(data).sort().reverse();
         if (days.length === 0) return alert("Aktarılacak veri yok!");
 
-        let csv = "Tarih;Urun;Musteri;Birim Fiyat;Birim;Adet/Kg;Nakliye;Odeme Tipi;Toplam Tutar\n";
+        if (startDay && endDay) {
+            days = days.filter(d => d >= startDay && d <= endDay);
+            if (days.length === 0) return alert("Seçilen tarih aralığında kayıt bulunamadı!");
+        }
+
+        const rows = [];
         days.forEach(day => {
-            (data[day] || []).forEach(p => {
-                (p.transactions || []).forEach(tx => {
+            const products = Array.isArray(data[day]) ? data[day] : Object.values(data[day] || {});
+            products.forEach(p => {
+                const txs = Array.isArray(p.transactions) ? p.transactions : Object.values(p.transactions || {});
+                txs.forEach(tx => {
                     const pDate = formatDate(day);
-                    const pName = (p.name || "Ürün").replace(/;/g, ",");
-                    const pCust = (tx.customer || "").replace(/;/g, ",");
-                    const pPrice = tx.price || 0;
+                    const pName = p.name || "Ürün";
+                    const pCust = tx.customer || "-";
+                    const pPrice = Number(tx.price) || 0;
                     const pUnit = tx.unit === 'kg' ? 'Kg' : 'Adet';
-                    const pQty = tx.quantity || 0;
-                    const pShip = tx.shipping || 0;
+                    const pQty = Number(tx.quantity) || 0;
+                    const pShip = Number(tx.shipping) || 0;
                     const pPay = tx.paymentMethod === 'kart' ? 'Kart' : (tx.paymentMethod === 'veresiye' ? 'Veresiye' : 'Nakit');
-                    const pTotal = (pPrice * pQty) + Number(pShip);
-                    csv += `${pDate};${pName};${pCust};${pPrice};${pUnit};${pQty};${pShip};${pPay};${pTotal}\n`;
+                    const pTotal = (pPrice * pQty) + pShip;
+
+                    rows.push({
+                        "Tarih": pDate,
+                        "Ürün": pName,
+                        "Müşteri": pCust,
+                        "Birim Fiyat": pPrice,
+                        "Birim": pUnit,
+                        "Adet/Kg": pQty,
+                        "Nakliye": pShip,
+                        "Ödeme Tipi": pPay,
+                        "Toplam Tutar": pTotal
+                    });
                 });
             });
         });
-        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-        a.download = `${activeCompany.name}_satis_raporu.csv`;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(() => alert("Excel dosyası başarıyla indirildi!"), 500);
+
+        if (rows.length === 0) return alert("Seçilen tarih aralığında aktarılacak satış kaydı yok!");
+
+        const companyLabel = activeCompany && activeCompany.name ? activeCompany.name : "CepkasaX";
+
+        if (typeof XLSX !== "undefined") {
+            const fileName = buildReportFileName("xlsx", startDay, endDay);
+            const ws = XLSX.utils.json_to_sheet(rows);
+            ws['!cols'] = [
+                { wch: 15 },
+                { wch: 24 },
+                { wch: 22 },
+                { wch: 14 },
+                { wch: 10 },
+                { wch: 12 },
+                { wch: 14 },
+                { wch: 14 },
+                { wch: 16 }
+            ];
+
+            const range = XLSX.utils.decode_range(ws['!ref']);
+            for (let R = 1; R <= range.e.r; ++R) {
+                const dateCellRef = XLSX.utils.encode_cell({ r: R, c: 0 });
+                if (ws[dateCellRef]) {
+                    ws[dateCellRef].t = 's';
+                    ws[dateCellRef].z = '@';
+                }
+            }
+
+            const wb = XLSX.utils.book_new();
+            wb.Props = {
+                Title: fileName.replace(/\.xlsx$/i, ""),
+                Author: companyLabel,
+                Company: companyLabel
+            };
+            XLSX.utils.book_append_sheet(wb, ws, "Satış Raporu");
+            const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+            const xlsxBlob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            deliverReportFile(xlsxBlob, fileName, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', false);
+        } else {
+            const fileName = buildReportFileName("csv", startDay, endDay);
+            let csv = "Tarih;Ürün;Müşteri;Birim Fiyat;Birim;Adet/Kg;Nakliye;Ödeme Tipi;Toplam Tutar\n";
+            rows.forEach(r => {
+                csv += `"\t${r["Tarih"]}";"${String(r["Ürün"]).replace(/"/g, '""')}";"${String(r["Müşteri"]).replace(/"/g, '""')}";${r["Birim Fiyat"]};${r["Birim"]};${r["Adet/Kg"]};${r["Nakliye"]};${r["Ödeme Tipi"]};${r["Toplam Tutar"]}\n`;
+            });
+            const csvBlob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+            deliverReportFile(csvBlob, fileName, 'text/csv;charset=utf-8;', false);
+        }
     }
 }
 
