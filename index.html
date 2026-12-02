@@ -97,6 +97,22 @@ input, textarea, select { user-select: auto !important; }
 html { background: var(--bg-main); min-height: 100%; overflow-x: hidden; }
 body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg-main); color: var(--text-main); min-height: 100%; overflow-x: hidden; touch-action: manipulation; transition: background 0.3s, color 0.3s; }
 
+.ui-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+.ui-ico svg {
+    display: block;
+}
+.inline-ico-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
 /* GİRİŞ EKRANI VE İÇTEN PARLAMA EFEKTLERİ */
 @keyframes brandInnerGlow {
     0% { background-position: 0% 50%; filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.35)); }
@@ -190,7 +206,17 @@ body.dark-mode .sync-pill.ok { color: #4ade80; }
 .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
 .search-wrapper { position: relative; margin-bottom: 15px; }
-.search-icon { position: absolute; left: 14px; top: 15px; font-size: 16px; color: #22c55e; font-weight:bold; }
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
 #searchInput { border: 1px solid rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.1); color: var(--login-text); transition: 0.3s; }
 #searchInput::placeholder { color: var(--login-subtext); }
 #searchInput:focus { border-color: #22c55e; background: rgba(34, 197, 94, 0.2); box-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
@@ -201,17 +227,17 @@ body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); borde
 .glass-input.with-icon { padding-left: 42px; }
 .glass-input::placeholder { color: var(--login-subtext); }
 .glass-input:focus { border-color: #22c55e; background: rgba(255, 255, 255, 0.15); }
-.glass-input.center { text-align: center; margin-bottom: 15px; padding-left: 14px;}
+.glass-input.center { text-align: center; margin-bottom: 15px; padding-left: 14px; }
 .glass-input.dark { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); margin-bottom: 12px; }
+.glass-input.dark.with-icon { padding-left: 40px; margin-bottom: 0; }
 .glass-input.dark::placeholder { color: var(--text-muted); }
 
-.btn-glass { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; border: none; padding: 14px; width: 100%; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 20px -3px rgba(34, 197, 94, 0.4); margin-bottom: 15px; transition: 0.2s; }
+.btn-glass { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; border: none; padding: 14px; width: 100%; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 20px -3px rgba(34, 197, 94, 0.4); margin-bottom: 15px; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-glass:active { transform: scale(0.97); }
 .btn-glass.add-new { background: rgba(34, 197, 94, 0.15); border: 1px dashed rgba(34, 197, 94, 0.5); color: #16a34a; box-shadow: inset 0 0 12px rgba(34, 197, 94, 0.12); margin-bottom: 20px; }
 body.dark-mode .btn-glass.add-new { color: #4ade80; }
 .btn-glass.cancel { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); box-shadow: none; }
 
-/* AYDINLIK VE KARANLIK TEMA İÇİN TEHLİKE BUTONU DÜZELTMESİ */
 .btn-glass.danger {
     background: #fee2e2;
     border: 1px solid #f87171;
@@ -232,10 +258,10 @@ body.dark-mode .btn-glass.danger:hover {
 }
 
 .company-list { max-height: 240px; overflow-y: auto; text-align: left; }
-.company-item { display: flex; justify-content: space-between; align-items: center; background: rgba(128, 128, 128, 0.08); padding: 14px 15px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; border: 1px solid transparent; transition: 0.2s;}
+.company-item { display: flex; justify-content: space-between; align-items: center; background: rgba(128, 128, 128, 0.08); padding: 14px 15px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; border: 1px solid transparent; transition: 0.2s; }
 .company-item:hover { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.08); }
-.company-item span { flex-grow: 1; font-weight: 600; font-size:16px; color: var(--login-text); }
-.arrow-icon { color: #22c55e; font-size: 18px; font-weight: bold; }
+.company-item span:first-child { flex-grow: 1; font-weight: 600; font-size: 16px; color: var(--login-text); }
+.arrow-icon { color: #22c55e; display: inline-flex; align-items: center; }
 
 /* MODAL YAPI */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: none; justify-content: center; align-items: center; z-index: 100000; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); backdrop-filter: blur(4px); }
@@ -254,41 +280,48 @@ body.dark-mode .btn-glass.danger:hover {
 
 .app { max-width: 650px; margin: auto; min-height: 100vh; padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px)); background: var(--bg-main); }
 
-.header { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: calc(24px + env(safe-area-inset-top, 0px)) 20px 20px; border-radius: 0 0 28px 28px; box-shadow: 0 8px 30px rgba(15,23,42,.2); position: relative;}
+.header { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: calc(24px + env(safe-area-inset-top, 0px)) 20px 20px; border-radius: 0 0 28px 28px; box-shadow: 0 8px 30px rgba(15,23,42,.2); position: relative; }
 .header-top { display: flex; justify-content: space-between; align-items: center; min-height: 46px; gap: 12px; }
 .header-actions { display: flex; gap: 8px; position: relative; align-items: center; }
-.btn-exit { background: rgba(255,255,255,0.12); border: none; color: white; width: 36px; height: 36px; border-radius: 12px; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight:bold; transition: 0.2s; }
+.btn-exit { background: rgba(255,255,255,0.12); border: none; color: white; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
 .btn-exit:hover { background: rgba(255,255,255,0.22); }
-.date { margin-top: 6px; opacity: .8; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.date { margin-top: 6px; opacity: .85; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .live-cloud-tag {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     background: rgba(34, 197, 94, 0.18);
     color: #86efac;
     border: 1px solid rgba(34, 197, 94, 0.35);
-    padding: 2px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
 }
+.live-cloud-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+}
 
 .dropdown-menu { position: absolute; top: 42px; right: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); overflow: hidden; display: none; z-index: 100; min-width: 220px; }
 .dropdown-menu.active { display: block; }
-.dropdown-menu button { display: block; width: 100%; text-align: left; padding: 13px 15px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: var(--text-main); cursor: pointer; border-bottom: 1px solid var(--border-color); }
+.dropdown-menu button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 13px 15px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: var(--text-main); cursor: pointer; border-bottom: 1px solid var(--border-color); }
 .dropdown-menu button:last-child { border-bottom: none; }
 .dropdown-menu button:hover { background: var(--draft-bg); }
 
 /* CİRO KIRILIM KARTI */
 .total-card { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; margin-top: 16px; padding: 16px 18px; border-radius: 20px; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.25); }
-.total-label { font-size: 12px; opacity: .92; font-weight:800; text-transform: uppercase; letter-spacing: 0.4px; }
+.total-label { font-size: 12px; opacity: .92; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
 .total-price { font-size: 28px; font-weight: 900; margin: 4px 0 12px; }
 .breakdown-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; background: rgba(0,0,0,0.16); padding: 10px; border-radius: 14px; font-size: 12px; font-weight: 600; text-align: center; }
-.breakdown-grid div span { display: block; font-size: 14px; font-weight: 800; margin-top: 3px; }
-.bk-nakit span { color: #dcfce7; }
-.bk-kart span { color: #bfdbfe; }
-.bk-veresiye span { color: #fecaca; }
+.breakdown-grid div .bk-title { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.breakdown-grid div span.bk-val { display: block; font-size: 14px; font-weight: 800; margin-top: 3px; }
+.bk-nakit span.bk-val { color: #dcfce7; }
+.bk-kart span.bk-val { color: #bfdbfe; }
+.bk-veresiye span.bk-val { color: #fecaca; }
 
 /* MOBİL HIZLI SEKME ÇUBUĞU */
 .mobile-nav-strip {
@@ -343,7 +376,7 @@ body.dark-mode .mob-tab-btn.active {
     margin: 6px 0 14px;
     flex-wrap: wrap;
 }
-.section-title { font-size: 18px; font-weight: 800; margin: 0; color: var(--text-main); }
+.section-title { font-size: 18px; font-weight: 800; margin: 0; color: var(--text-main); display: inline-flex; align-items: center; gap: 8px; }
 
 /* HIZLI ŞABLON ÇİPLERİ */
 .quick-template-bar {
@@ -440,26 +473,29 @@ body.dark-mode .stock-pill.out {
     background: transparent;
     border: 1px solid var(--border-color);
     color: var(--text-muted);
-    padding: 4px 9px;
+    padding: 5px 10px;
     border-radius: 8px;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 .btn-save-tpl-mini:hover {
     border-color: #22c55e;
     color: #16a34a;
 }
 
-.delete-btn { width: 30px; height: 30px; border: none; border-radius: 8px; background: #fee2e2; color: #dc2626; font-size: 18px; line-height: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;}
+.delete-btn { width: 30px; height: 30px; border: none; border-radius: 8px; background: #fee2e2; color: #dc2626; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
 /* TASLAK FORM */
 .draft-area { background: var(--draft-bg); border: 1px solid var(--border-color); padding: 12px; border-radius: 14px; margin-bottom: 5px; }
 .sale-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
-.input { width: 100%; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none; transition:0.2s; }
+.input { width: 100%; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none; transition: 0.2s; }
 .input:focus { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.12); }
-.small-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight:700;}
+.small-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
 .line-total { font-weight: 900; color: var(--text-main); font-size: 16px; text-align: right; }
 
 .unit-qty-group { display: flex; align-items: center; border: 1px solid var(--border-color); background: var(--input-bg); border-radius: 10px; overflow: hidden; height: 42px; }
@@ -469,17 +505,17 @@ body.dark-mode .stock-pill.out {
 .qty-input { width: 100%; border: none; background: transparent; color: var(--text-main); text-align: center; font-size: 15px; font-weight: 700; outline: none; padding: 0; -moz-appearance: textfield; }
 
 .payment-group { display: flex; gap: 6px; flex: 1; }
-.pay-btn { flex: 1; padding: 10px 0; border: 1px solid var(--border-color); background: var(--input-bg); border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
+.pay-btn { flex: 1; padding: 10px 0; border: 1px solid var(--border-color); background: var(--input-bg); border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
 .pay-btn.active.nakit { background: #22c55e; color: white; border-color: #22c55e; }
 .pay-btn.active.kart { background: #3b82f6; color: white; border-color: #3b82f6; }
 .pay-btn.active.veresiye { background: #ef4444; color: white; border-color: #ef4444; }
 
-.btn-save-tx { background: #0f172a; color: white; border: none; width: 100%; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 10px rgba(15,23,42,0.2); transition:0.2s;}
+.btn-save-tx { background: #0f172a; color: white; border: none; width: 100%; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 10px rgba(15,23,42,0.2); transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 body.dark-mode .btn-save-tx { background: #22c55e; color: #052e16; }
 .btn-save-tx:active { transform: scale(0.98); }
 
 /* KOMPAKT SATIŞ LİSTESİ */
-.tx-list-container { margin-top:14px; border-top:2px dashed var(--border-color); padding-top:12px; }
+.tx-list-container { margin-top: 14px; border-top: 2px dashed var(--border-color); padding-top: 12px; }
 .tx-list { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; padding-right: 4px; }
 .compact-tx { background: var(--compact-bg); border: 1px solid var(--border-color); padding: 10px 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; gap: 8px; }
 .compact-tx:hover { border-color: #22c55e; }
@@ -490,21 +526,21 @@ body.dark-mode .btn-save-tx { background: #22c55e; color: #052e16; }
 .pay-dot.kart { background: #3b82f6; }
 .pay-dot.veresiye { background: #ef4444; }
 
-.btn { border: none; border-radius: 12px; padding: 14px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 8px; transition: 0.2s; }
-.btn-add { background: #0f172a; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2);}
+.btn { border: none; border-radius: 12px; padding: 14px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 8px; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-add { background: #0f172a; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
 body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 .btn-history { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); }
 .btn-excel { background: #16a34a; color: white; }
 .btn-pdf { background: #dc2626; color: white; }
-.btn-small-pdf { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display:flex; align-items:center; gap:4px; }
-.btn-details { width: 100%; background: var(--compact-bg); border: 1px solid var(--border-color); padding: 8px; margin-top: 10px; border-radius: 8px; font-weight: bold; color: var(--text-main); cursor: pointer; }
+.btn-small-pdf { background: #ef4444; color: white; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.btn-details { width: 100%; background: var(--compact-bg); border: 1px solid var(--border-color); padding: 9px; margin-top: 10px; border-radius: 8px; font-weight: bold; color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
 /* SEKMELER (GEÇMİŞ, VERESİYE, ŞABLONLAR, İSTATİSTİK) */
 .view-section { display: none; }
 .view-section.active { display: block; }
 
 .history-card, .panel-card { background: var(--bg-card); padding: 16px; border-radius: 16px; margin-bottom: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
-.history-date { font-weight: 800; font-size: 15px; color: var(--text-main); }
+.history-date { font-weight: 800; font-size: 15px; color: var(--text-main); display: inline-flex; align-items: center; gap: 6px; }
 .history-total { color: #16a34a; font-size: 20px; font-weight: 800; margin-top: 6px; }
 .empty { text-align: center; color: var(--text-muted); padding: 30px 10px; font-size: 14px; grid-column: 1 / -1; }
 
@@ -538,6 +574,10 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     font-weight: 800;
     cursor: pointer;
     color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }
 .btn-collect.nakit { background: #16a34a; }
 .btn-collect.kart { background: #2563eb; }
@@ -581,6 +621,9 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     font-weight: 800;
     margin: 0 0 12px;
     color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 .bar-row {
     margin-bottom: 10px;
@@ -614,7 +657,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 
 .bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; padding: 12px 18px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--bottom-bg); border-top: 1px solid var(--border-color); z-index: 90; transform: translateZ(0); }
 .bottom-content { max-width: 650px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
-.bottom-label { font-size: 13px; color: var(--text-muted); font-weight:bold; }
+.bottom-label { font-size: 13px; color: var(--text-muted); font-weight: bold; }
 .bottom-total { font-size: 22px; font-weight: 900; color: #16a34a; }
 
 /* PDF ÖNİZLEME MODALI */
@@ -640,7 +683,6 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
    TABLET (768px+) VE BİLGİSAYAR (1100px+) ÖZEL GÖRÜNÜM MİMARİSİ
    ========================================================= */
 @media (min-width: 768px) {
-    /* Giriş ekranı tablet/PC split görünüm */
     .login-shell {
         max-width: 880px;
         flex-direction: row;
@@ -685,10 +727,21 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     .showcase-item {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         background: rgba(255, 255, 255, 0.06);
-        padding: 10px 12px;
+        padding: 11px 13px;
         border-radius: 12px;
+    }
+    .showcase-ico-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: rgba(34, 197, 94, 0.18);
+        color: #4ade80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
     .glass-panel {
         max-width: 390px;
@@ -699,7 +752,6 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         padding: 10px 6px;
     }
 
-    /* Mobil alt bar ve mobil sekme çubuğu tablet/PC'de gizlenir */
     .mobile-nav-strip,
     .fixed-sales-btns,
     .bottom-bar,
@@ -707,7 +759,6 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         display: none !important;
     }
 
-    /* Tam ekran Çok Bölmeli Dashboard Düzeni */
     #appContainer {
         display: none;
         min-height: 100vh;
@@ -803,6 +854,10 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         cursor: pointer;
         width: 100%;
         transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
     }
     .sb-cta-add:hover {
         background: #dcfce7;
@@ -826,12 +881,11 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         text-align: left;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 9px;
     }
     .sb-util-btn:hover { background: rgba(255, 255, 255, 0.14); }
     .sb-util-btn.exit { color: #fca5a5; }
 
-    /* Orta Çalışma Alanı */
     .app {
         max-width: none;
         flex: 1;
@@ -846,7 +900,6 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         margin-bottom: 18px;
     }
 
-    /* Tablet & PC'de 4'lü KPI Kart Şeridi */
     .total-card {
         background: transparent;
         box-shadow: none;
@@ -885,7 +938,10 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         flex-direction: column;
         justify-content: center;
     }
-    .breakdown-grid div span {
+    .breakdown-grid div .bk-title {
+        justify-content: flex-start;
+    }
+    .breakdown-grid div span.bk-val {
         font-size: 20px;
         margin-top: 4px;
     }
@@ -894,7 +950,6 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         padding: 0;
     }
 
-    /* Tablet'te ürün kartları 2 sütun */
     .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
@@ -906,7 +961,6 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 }
 
 @media (min-width: 1150px) {
-    /* Bilgisayarda Sağ Canlı Akış & Veresiye Paneli Açılır */
     .desktop-right-panel {
         display: flex;
         flex-direction: column;
@@ -957,10 +1011,19 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 <!-- PDF ÖNİZLEME VE DOSYA İNDİRME EKRANI -->
 <div id="pdfPreviewModal">
     <div class="pdf-topbar">
-        <button onclick="closePdfModal()" style="background:rgba(255,255,255,0.15); color:white; border:none; padding:10px 14px; border-radius:10px; font-weight:bold; cursor:pointer;">← Kapat</button>
+        <button onclick="closePdfModal()" style="background:rgba(255,255,255,0.15); color:white; border:none; padding:10px 14px; border-radius:10px; font-weight:bold; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Kapat</span>
+        </button>
         <div style="display:flex; gap:8px;">
-            <button onclick="downloadPDFFile(false)" style="background:#22c55e; color:white; border:none; padding:10px 16px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px;">📥 PDF İndir</button>
-            <button id="pdfShareBtn" onclick="downloadPDFFile(true)" style="background:#3b82f6; color:white; border:none; padding:10px 14px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px; display:none;">📤 Paylaş</button>
+            <button onclick="downloadPDFFile(false)" style="background:#22c55e; color:white; border:none; padding:10px 16px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px; display:inline-flex; align-items:center; gap:6px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>PDF İndir</span>
+            </button>
+            <button id="pdfShareBtn" onclick="downloadPDFFile(true)" style="background:#3b82f6; color:white; border:none; padding:10px 14px; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px; display:none; align-items:center; gap:6px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span>Paylaş</span>
+            </button>
         </div>
     </div>
     <div class="pdf-scroll-area">
@@ -987,33 +1050,45 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         <h2 id="txDetailTitle" style="color:var(--text-main); margin-top:0; border-bottom:2px dashed var(--border-color); padding-bottom:10px;">Satış Detayı</h2>
         <div id="txDetailContent" style="margin-bottom:18px; line-height:1.6; font-size:14px; font-weight:600;"></div>
         <div id="txVeresiyeCollectBox" style="display:none; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); padding:12px; border-radius:14px; margin-bottom:14px;">
-            <div style="font-size:12px; font-weight:800; color:#ef4444; margin-bottom:8px;">📒 Veresiye Tahsilatı Yap:</div>
+            <div style="font-size:12px; font-weight:800; color:#ef4444; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Veresiye Tahsilatı Yap:</span>
+            </div>
             <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-collect nakit" style="flex:1; padding:10px;" onclick="collectActiveTx('nakit')">💵 Nakit Tahsil Et</button>
-                <button type="button" class="btn-collect kart" style="flex:1; padding:10px;" onclick="collectActiveTx('kart')">💳 Kart İle Tahsil Et</button>
+                <button type="button" class="btn-collect nakit" style="flex:1; padding:10px;" onclick="collectActiveTx('nakit')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                    <span>Nakit Tahsil Et</span>
+                </button>
+                <button type="button" class="btn-collect kart" style="flex:1; padding:10px;" onclick="collectActiveTx('kart')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    <span>Kart İle Tahsil Et</span>
+                </button>
             </div>
         </div>
         <div class="modal-buttons" style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn-glass danger" style="margin-bottom:0;" onclick="deleteActiveTx()">🗑️ Bu Satışı Sil</button>
+            <button class="btn-glass danger" style="margin-bottom:0;" onclick="deleteActiveTx()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                <span>Bu Satışı Sil</span>
+            </button>
             <button class="btn-glass cancel" style="margin-bottom:0;" onclick="closeTxModal()">Kapat</button>
         </div>
     </div>
 </div>
 
-<!-- ŞİFRE/İSİM/TEMA AYARLARI PENCERESİ -->
+<!-- ŞİFRE/İSİM/TEMA AYARLARI PENCERESİ (TEK TEMA DEĞİŞTİR BUTONU BURADA) -->
 <div id="settingsModal" class="modal-overlay">
     <div class="glass-panel modal-panel active" style="background:var(--bg-card); border:1px solid var(--border-color);">
         <h2 id="settingsTitle" style="margin-top:0;">Ayarlar</h2>
-        <p style="font-size:12px; color:var(--text-muted); margin-top:-10px;">Şirket adı ayda 1 kez değişir.<br>Şifrenizi ve tema tercihinizi ayarlayabilirsiniz.</p>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:-10px;">Şirket adı ayda 1 kez değişir.<br>Şifrenizi ve uygulama temanızı buradan yönetebilirsiniz.</p>
         <input type="text" id="setCompName" class="glass-input center" placeholder="Yeni Şirket Adı" autocomplete="off">
         <input type="password" id="setCompPin" class="glass-input center" placeholder="Yeni 6 Haneli Şifre" maxlength="6" inputmode="numeric" autocomplete="new-password">
         
         <div style="margin-bottom:15px; text-align:left;">
-            <span style="font-size:12px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:6px;">Uygulama Teması</span>
-            <select id="themeSelector" class="glass-input center" style="padding:10px; margin-bottom:0;">
-                <option value="light">☀️ Aydınlık (Light Mode)</option>
-                <option value="dark">🌙 Karanlık (Dark Mode)</option>
-            </select>
+            <span style="font-size:12px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:6px;">Görünüm Teması</span>
+            <button type="button" id="singleThemeToggleBtn" class="btn-glass cancel" onclick="toggleTheme()" style="margin-bottom:0; justify-content:space-between; padding:12px 14px;">
+                <span id="singleThemeLabel" style="display:inline-flex; align-items:center; gap:8px; font-weight:700;"></span>
+                <span style="font-size:12px; color:#22c55e; font-weight:800;">Tema Değiştir</span>
+            </button>
         </div>
 
         <div class="modal-buttons" style="display:flex; gap:12px; margin-bottom:15px;">
@@ -1021,7 +1096,10 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <button class="btn-glass" onclick="saveSettings()" style="margin-bottom:0;">Kaydet</button>
         </div>
         <hr style="border-top: 1px solid var(--border-color); border-bottom:none; margin-bottom:15px;">
-        <button class="btn-glass danger" onclick="requestDeleteActiveCompany()" style="margin-bottom:0; font-size:13px; padding:12px;">🗑️ Şirketi Tamamen Sil</button>
+        <button class="btn-glass danger" onclick="requestDeleteActiveCompany()" style="margin-bottom:0; font-size:13px; padding:12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Şirketi Tamamen Sil</span>
+        </button>
     </div>
 </div>
 
@@ -1035,9 +1113,24 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                 <p>Telefon, tablet ve bilgisayarınızdan anlık senkronize çalışan modern kasa, stok, veresiye ve raporlama sistemi.</p>
             </div>
             <div class="showcase-list">
-                <div class="showcase-item"><span>⚡</span><span><b>Anlık Senkronizasyon:</b> Tüm cihazlarınızda aynı anda güncel kasa</span></div>
-                <div class="showcase-item"><span>📒</span><span><b>Veresiye & Stok Takibi:</b> Açık bakiyeleri ve kalan stokları tek ekranda yönetin</span></div>
-                <div class="showcase-item"><span>📊</span><span><b>PDF & Excel Raporlama:</b> Tarih aralığına göre profesyonel döküm alın</span></div>
+                <div class="showcase-item">
+                    <span class="showcase-ico-badge">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </span>
+                    <span><b>Anlık Senkronizasyon:</b> Tüm cihazlarınızda aynı anda güncel kasa</span>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-ico-badge">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </span>
+                    <span><b>Veresiye & Stok Takibi:</b> Açık bakiyeleri ve kalan stokları tek ekranda yönetin</span>
+                </div>
+                <div class="showcase-item">
+                    <span class="showcase-ico-badge">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <span><b>PDF & Excel Raporlama:</b> Tarih aralığına göre profesyonel döküm alın</span>
+                </div>
             </div>
         </div>
 
@@ -1046,10 +1139,15 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <div class="brand-subtitle">Şirket Seçimi</div>
             <div id="syncStatusBadge" class="sync-pill"><span class="sync-dot"></span><span id="syncStatusText">Buluta bağlanıyor...</span></div>
             <div class="search-wrapper">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
                 <input type="text" id="searchInput" class="glass-input with-icon" placeholder="Şirket ara..." oninput="renderCompanyList()" autocomplete="off">
             </div>
-            <button class="btn-glass add-new" onclick="showPanel('panelAdd')">+ Yeni Şirket Ekle</button>
+            <button class="btn-glass add-new" onclick="showPanel('panelAdd')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Yeni Şirket Ekle</span>
+            </button>
             <div id="companyList" class="company-list"></div>
         </div>
         <div class="glass-panel" id="panelAdd">
@@ -1085,35 +1183,61 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <div class="sb-company-card">
                 <div style="font-size:11px; color:#94a3b8; font-weight:700;">AKTİF İŞLETME</div>
                 <div id="sbCompanyName" style="font-size:15px; font-weight:800; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Şirket Adı</div>
-                <div style="font-size:11px; color:#4ade80; margin-top:5px; font-weight:700;">● Bulut Senkronize</div>
+                <div style="font-size:11px; color:#4ade80; margin-top:5px; font-weight:700; display:flex; align-items:center; gap:6px;">
+                    <span class="live-cloud-dot"></span>
+                    <span>Bulut Senkronize</span>
+                </div>
             </div>
 
             <nav class="sb-nav">
                 <button type="button" class="sb-nav-btn active" data-tab="sales" onclick="switchView('sales')">
-                    <span>🛒 Günlük Satış</span>
+                    <span class="inline-ico-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        <span>Günlük Satış</span>
+                    </span>
                 </button>
                 <button type="button" class="sb-nav-btn" data-tab="veresiye" onclick="switchView('veresiye')">
-                    <span>📒 Veresiye Defteri</span>
+                    <span class="inline-ico-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <span>Veresiye Defteri</span>
+                    </span>
                     <span id="sbVeresiyeBadge" class="badge-count" style="display:none;">0</span>
                 </button>
                 <button type="button" class="sb-nav-btn" data-tab="templates" onclick="switchView('templates')">
-                    <span>⚡ Ürün Şablonları</span>
+                    <span class="inline-ico-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span>Ürün Şablonları</span>
+                    </span>
                 </button>
                 <button type="button" class="sb-nav-btn" data-tab="stats" onclick="switchView('stats')">
-                    <span>📊 Grafikler & Analiz</span>
+                    <span class="inline-ico-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        <span>Grafikler & Analiz</span>
+                    </span>
                 </button>
                 <button type="button" class="sb-nav-btn" data-tab="history" onclick="switchView('history')">
-                    <span>📅 Geçmiş & Raporlar</span>
+                    <span class="inline-ico-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Geçmiş & Raporlar</span>
+                    </span>
                 </button>
             </nav>
 
-            <button type="button" class="sb-cta-add" onclick="addProduct()">+ Yeni Ürün Ekle</button>
+            <button type="button" class="sb-cta-add" onclick="addProduct()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Yeni Ürün Ekle</span>
+            </button>
         </div>
 
         <div class="sb-footer-actions">
-            <button type="button" class="sb-util-btn" onclick="toggleTheme()">🌓 Tema Değiştir</button>
-            <button type="button" class="sb-util-btn" onclick="openSettingsModal()">⚙️ Şirket & Ayarlar</button>
-            <button type="button" class="sb-util-btn exit" onclick="confirmLogout()">🚪 Çıkış Yap</button>
+            <button type="button" class="sb-util-btn" onclick="openSettingsModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Şirket & Ayarlar</span>
+            </button>
+            <button type="button" class="sb-util-btn exit" onclick="confirmLogout()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Çıkış Yap</span>
+            </button>
         </div>
     </aside>
 
@@ -1123,22 +1247,37 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <div class="header-top">
                 <div style="display:flex; flex-direction:column; justify-content:center; flex:1; min-width:0;">
                     <div id="welcomeMessage" style="font-size:24px; font-weight:900; color:#22c55e; letter-spacing:1px; transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity:1; max-height:40px; margin-bottom:2px; overflow:hidden;">HOŞGELDİNİZ</div>
-                    <h1 id="companyTitle" style="margin:0; font-size:13px; font-weight:600; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1);">🏢 Şirket Adı</h1>
+                    <h1 id="companyTitle" style="margin:0; font-size:13px; font-weight:600; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1); display:flex; align-items:center; gap:7px;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="16" y1="6" x2="16.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/></svg>
+                        <span id="companyTitleText">Şirket Adı</span>
+                    </h1>
                 </div>
                 <div class="header-actions">
-                    <button class="btn-exit" onclick="toggleTheme()" title="Tema Değiştir">🌓</button>
-                    <button class="btn-exit" onclick="toggleMenu(event)" title="Ayarlar">⋮</button>
-                    <button class="btn-exit" onclick="confirmLogout()" title="Çıkış Yap">×</button>
+                    <button class="btn-exit" onclick="toggleMenu(event)" title="Ayarlar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                    </button>
+                    <button class="btn-exit" onclick="confirmLogout()" title="Çıkış Yap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
                     <div id="settingsMenu" class="dropdown-menu">
-                        <button onclick="openSettingsModal()">⚙️ Ayarlar & Tema</button>
-                        <button onclick="switchView('templates')">⚡ Ürün Şablonları</button>
-                        <button onclick="switchView('stats')">📊 Grafikler & Analiz</button>
+                        <button onclick="openSettingsModal()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            <span>Ayarlar & Tema</span>
+                        </button>
+                        <button onclick="switchView('templates')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>Ürün Şablonları</span>
+                        </button>
+                        <button onclick="switchView('stats')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span>Grafikler & Analiz</span>
+                        </button>
                     </div>
                 </div>
             </div>
             <div class="date">
                 <span id="todayDate"></span>
-                <span class="live-cloud-tag">● Canlı Kasa</span>
+                <span class="live-cloud-tag"><span class="live-cloud-dot"></span>Canlı Kasa</span>
             </div>
             
             <div class="total-card">
@@ -1149,20 +1288,54 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                     <div class="total-price" id="headerTotal">₺0,00</div>
                 </div>
                 <div class="breakdown-grid">
-                    <div class="bk-nakit">💵 Nakit<span id="hdrNakit">₺0</span></div>
-                    <div class="bk-kart">💳 Kart<span id="hdrKart">₺0</span></div>
-                    <div class="bk-veresiye" style="cursor:pointer;" onclick="switchView('veresiye')" title="Veresiye Defterini Aç">📒 Veresiye<span id="hdrVeresiye">₺0</span></div>
+                    <div class="bk-nakit">
+                        <div class="bk-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                            <span>Nakit</span>
+                        </div>
+                        <span class="bk-val" id="hdrNakit">₺0</span>
+                    </div>
+                    <div class="bk-kart">
+                        <div class="bk-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            <span>Kart</span>
+                        </div>
+                        <span class="bk-val" id="hdrKart">₺0</span>
+                    </div>
+                    <div class="bk-veresiye" style="cursor:pointer;" onclick="switchView('veresiye')" title="Veresiye Defterini Aç">
+                        <div class="bk-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span>Veresiye</span>
+                        </div>
+                        <span class="bk-val" id="hdrVeresiye">₺0</span>
+                    </div>
                 </div>
             </div>
         </div>
 
         <!-- MOBİL HIZLI SEKME ÇUBUĞU -->
         <div class="mobile-nav-strip">
-            <button type="button" class="mob-tab-btn active" data-tab="sales" onclick="switchView('sales')">🛒 Satışlar</button>
-            <button type="button" class="mob-tab-btn" data-tab="veresiye" onclick="switchView('veresiye')">📒 Veresiye <span id="mobVeresiyeBadge" class="badge-count" style="display:none;">0</span></button>
-            <button type="button" class="mob-tab-btn" data-tab="templates" onclick="switchView('templates')">⚡ Şablonlar</button>
-            <button type="button" class="mob-tab-btn" data-tab="stats" onclick="switchView('stats')">📊 Grafik</button>
-            <button type="button" class="mob-tab-btn" data-tab="history" onclick="switchView('history')">📅 Geçmiş</button>
+            <button type="button" class="mob-tab-btn active" data-tab="sales" onclick="switchView('sales')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span>Satışlar</span>
+            </button>
+            <button type="button" class="mob-tab-btn" data-tab="veresiye" onclick="switchView('veresiye')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Veresiye</span>
+                <span id="mobVeresiyeBadge" class="badge-count" style="display:none;">0</span>
+            </button>
+            <button type="button" class="mob-tab-btn" data-tab="templates" onclick="switchView('templates')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>Şablonlar</span>
+            </button>
+            <button type="button" class="mob-tab-btn" data-tab="stats" onclick="switchView('stats')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Grafik</span>
+            </button>
+            <button type="button" class="mob-tab-btn" data-tab="history" onclick="switchView('history')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Geçmiş</span>
+            </button>
         </div>
 
         <div class="content">
@@ -1171,19 +1344,33 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                 <div style="padding-bottom: 20px;">
                     <div class="section-header-row">
                         <div class="section-title">Bugünkü Ürünler ve Satışlar</div>
-                        <button type="button" class="btn-save-tpl-mini" onclick="switchView('templates')">⚡ Şablonlardan Ekle</button>
+                        <button type="button" class="btn-save-tpl-mini" onclick="switchView('templates')">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>Şablonlardan Ekle</span>
+                        </button>
                     </div>
 
                     <div id="quickTemplateBar" class="quick-template-bar" style="display:none;"></div>
 
-                    <input type="text" id="filterInput" class="glass-input dark" placeholder="🔍 Ürün veya Müşteri Ara..." oninput="renderSales()" autocomplete="off">
+                    <div class="search-wrapper" style="margin-bottom:12px;">
+                        <span class="search-icon" style="color:var(--text-muted);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
+                        <input type="text" id="filterInput" class="glass-input dark with-icon" placeholder="Ürün veya Müşteri Ara..." oninput="renderSales()" autocomplete="off">
+                    </div>
                     <div id="salesList" class="products-grid"></div>
                 </div>
                 
                 <div class="fixed-sales-btns" id="salesActionBtns">
                     <div class="fixed-sales-btns-inner">
-                        <button type="button" class="btn btn-add" onclick="addProduct()">+ Yeni Ürün Ekle</button>
-                        <button type="button" class="btn btn-history" style="margin-bottom:0;" onclick="switchView('history')">📅 Geçmiş Günler ve Raporlar</button>
+                        <button type="button" class="btn btn-add" onclick="addProduct()">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Yeni Ürün Ekle</span>
+                        </button>
+                        <button type="button" class="btn btn-history" style="margin-bottom:0;" onclick="switchView('history')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Geçmiş Günler ve Raporlar</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1192,14 +1379,25 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <div id="veresiyePage" class="view-section">
                 <div style="padding-bottom: 90px;">
                     <div class="section-header-row">
-                        <div class="section-title">📒 Veresiye Defteri & Tahsilat</div>
+                        <div class="section-title">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span>Veresiye Defteri & Tahsilat</span>
+                        </div>
                         <div id="veresiyeTotalBadge" style="font-weight:900; color:#ef4444; font-size:16px;">Açık: ₺0,00</div>
                     </div>
-                    <input type="text" id="veresiyeSearchInput" class="glass-input dark" placeholder="🔍 Veresiye Müşteri veya Ürün Ara..." oninput="renderVeresiye()" autocomplete="off">
+                    <div class="search-wrapper" style="margin-bottom:12px;">
+                        <span class="search-icon" style="color:var(--text-muted);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
+                        <input type="text" id="veresiyeSearchInput" class="glass-input dark with-icon" placeholder="Veresiye Müşteri veya Ürün Ara..." oninput="renderVeresiye()" autocomplete="off">
+                    </div>
                     <div id="veresiyeList"></div>
                 </div>
                 <div class="fixed-return-btn">
-                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">← Satışlara Dön</button>
+                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Satışlara Dön</span>
+                    </button>
                 </div>
             </div>
 
@@ -1207,7 +1405,10 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <div id="templatesPage" class="view-section">
                 <div style="padding-bottom: 90px;">
                     <div class="section-header-row">
-                        <div class="section-title">⚡ Hızlı Ürün Şablonları</div>
+                        <div class="section-title">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>Hızlı Ürün Şablonları</span>
+                        </div>
                         <button type="button" class="btn-collect nakit" style="padding:9px 14px; font-size:13px;" onclick="applyAllTemplatesToToday()">Tümünü Bugüne Ekle</button>
                     </div>
 
@@ -1222,13 +1423,19 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                             </select>
                             <input type="number" id="tplStock" class="input" style="flex:1; min-width:105px;" placeholder="Varsayılan Stok">
                         </div>
-                        <button type="button" class="btn btn-add" style="margin-bottom:0;" onclick="createTemplate()">+ Şablonu Kaydet</button>
+                        <button type="button" class="btn btn-add" style="margin-bottom:0;" onclick="createTemplate()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Şablonu Kaydet</span>
+                        </button>
                     </div>
 
                     <div id="templatesList" class="products-grid"></div>
                 </div>
                 <div class="fixed-return-btn">
-                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">← Satışlara Dön</button>
+                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Satışlara Dön</span>
+                    </button>
                 </div>
             </div>
 
@@ -1236,7 +1443,10 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <div id="statsPage" class="view-section">
                 <div style="padding-bottom: 90px;">
                     <div class="section-header-row">
-                        <div class="section-title">📊 Grafikler & Satış Analizi</div>
+                        <div class="section-title">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span>Grafikler & Satış Analizi</span>
+                        </div>
                     </div>
                     <div class="stats-filter-bar">
                         <button type="button" class="stat-period-btn active" data-period="today" onclick="setStatsPeriod('today')">Bugün</button>
@@ -1247,16 +1457,25 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                     <div id="statsContainer"></div>
                 </div>
                 <div class="fixed-return-btn">
-                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">← Satışlara Dön</button>
+                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Satışlara Dön</span>
+                    </button>
                 </div>
             </div>
 
             <!-- 5. GEÇMİŞ RAPORLAR EKRANI -->
             <div id="historyPage" class="view-section">
                 <div style="padding-bottom: 90px;">
-                    <div class="section-title" style="margin-bottom:14px;">📅 Geçmiş Raporlar ve Dökümler</div>
+                    <div class="section-title" style="margin-bottom:14px;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Geçmiş Raporlar ve Dökümler</span>
+                    </div>
                     <div class="panel-card">
-                        <div style="font-weight: 800; margin-bottom: 10px; font-size: 15px;">📊 Tarih Aralığı Seç ve Rapor Al</div>
+                        <div style="font-weight: 800; margin-bottom: 10px; font-size: 15px; display:flex; align-items:center; gap:7px;">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span>Tarih Aralığı Seç ve Rapor Al</span>
+                        </div>
                         <div style="display:flex; gap:10px; margin-bottom:12px;">
                             <div style="flex:1;">
                                 <span class="small-label">Başlangıç</span>
@@ -1268,14 +1487,23 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                             </div>
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                            <button type="button" class="btn btn-pdf" onclick="exportRangePDF()" style="margin-bottom:0;">📥 PDF İndir</button>
-                            <button type="button" class="btn btn-excel" onclick="exportRangeExcel()" style="margin-bottom:0;">📥 Excel İndir</button>
+                            <button type="button" class="btn btn-pdf" onclick="exportRangePDF()" style="margin-bottom:0;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>PDF İndir</span>
+                            </button>
+                            <button type="button" class="btn btn-excel" onclick="exportRangeExcel()" style="margin-bottom:0;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Excel İndir</span>
+                            </button>
                         </div>
                     </div>
                     <div id="historyList"></div>
                 </div>
                 <div class="fixed-return-btn">
-                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">← Bugüne Dön</button>
+                    <button type="button" class="btn btn-add" style="pointer-events: auto; max-width:650px;" onclick="switchView('sales')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Bugüne Dön</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1285,7 +1513,10 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     <aside class="desktop-right-panel">
         <div class="right-widget">
             <div class="right-widget-title">
-                <span>⚡ Bugünkü Canlı İşlemler</span>
+                <span class="inline-ico-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Bugünkü Canlı İşlemler</span>
+                </span>
                 <span id="rightTxCountBadge" style="font-size:12px; color:#22c55e; font-weight:800;">0 İşlem</span>
             </div>
             <div id="desktopLiveFeed" class="live-feed-list"></div>
@@ -1293,15 +1524,21 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 
         <div class="right-widget">
             <div class="right-widget-title">
-                <span>📒 Açık Veresiyeler</span>
-                <button type="button" onclick="switchView('veresiye')" style="border:none; background:transparent; color:#22c55e; font-size:12px; font-weight:800; cursor:pointer;">Tümü →</button>
+                <span class="inline-ico-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span>Açık Veresiyeler</span>
+                </span>
+                <button type="button" onclick="switchView('veresiye')" style="border:none; background:transparent; color:#22c55e; font-size:12px; font-weight:800; cursor:pointer;">Tümü</button>
             </div>
             <div id="desktopOpenVeresiyeList" class="live-feed-list" style="max-height:240px;"></div>
         </div>
 
         <div class="right-widget" id="desktopStockAlertWidget" style="display:none;">
             <div class="right-widget-title">
-                <span>⚠️ Düşük Stok Uyarıları</span>
+                <span class="inline-ico-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Düşük Stok Uyarıları</span>
+                </span>
             </div>
             <div id="desktopStockAlertList"></div>
         </div>
@@ -1317,7 +1554,37 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 </div>
 
 <script>
-// TEMA YÖNETİMİ
+// ÖZEL SVG İKON YARDIMCISI
+const ICONS = {
+    arrowRight: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+    box: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+    star: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    cash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>',
+    card: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+    book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    calendar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    fileText: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    chevronDown: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+    trendUp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+    award: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
+    users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+};
+
+// TEMA YÖNETİMİ (YALNIZCA AYARLAR MODALI İÇİNDEKİ TEK BUTON)
+function updateSingleThemeButtonUI(theme) {
+    const labelEl = document.getElementById("singleThemeLabel");
+    if (!labelEl) return;
+    if (theme === "dark") {
+        labelEl.innerHTML = `${ICONS.moon}<span>Aktif: Karanlık Tema</span>`;
+    } else {
+        labelEl.innerHTML = `${ICONS.sun}<span>Aktif: Aydınlık Tema</span>`;
+    }
+}
+
 function initTheme() {
     const savedTheme = localStorage.getItem("cepkasax_theme") || "light";
     setTheme(savedTheme);
@@ -1334,6 +1601,7 @@ function setTheme(theme) {
         document.body.classList.add("light-mode");
     }
     localStorage.setItem("cepkasax_theme", theme);
+    updateSingleThemeButtonUI(theme);
     if (document.getElementById("statsPage") && document.getElementById("statsPage").classList.contains("active")) {
         renderStats();
     }
@@ -1431,6 +1699,20 @@ function ensureAuth() {
         .then(() => firebase.auth().signInAnonymously());
 }
 
+function normalizeTemplateList(raw) {
+    if (!raw) return [];
+    const arr = Array.isArray(raw) ? raw : Object.values(raw);
+    return arr
+        .filter(t => t && typeof t === "object" && t.name)
+        .map((t, idx) => ({
+            id: String(t.id || ('tpl_' + Date.now() + '_' + idx)),
+            name: String(t.name).trim(),
+            price: (t.price !== "" && t.price !== undefined && t.price !== null && !isNaN(Number(t.price))) ? Number(t.price) : "",
+            unit: t.unit === "kg" ? "kg" : "adet",
+            defaultStock: (t.defaultStock !== "" && t.defaultStock !== undefined && t.defaultStock !== null && !isNaN(Number(t.defaultStock))) ? Number(t.defaultStock) : ""
+        }));
+}
+
 function startCompanyListener() {
     if (!USE_FIREBASE || !db) return;
     db.ref('companies').on('value', (snapshot) => {
@@ -1439,13 +1721,24 @@ function startCompanyListener() {
         const deletedIds = getDeletedCompanyIds();
 
         if (val) {
-            // Bulutta veri varsa bulut tek doğruluk kaynağıdır (silinen şirket geri gelmez)
             const remoteList = (Array.isArray(val) ? val : Object.values(val))
                 .filter(c => c && c.id && !deletedIds.includes(c.id));
             companies = remoteList;
             localStorage.setItem("app_companies", JSON.stringify(companies));
+
+            if (activeCompany) {
+                const updatedActive = companies.find(c => c.id === activeCompany.id);
+                if (updatedActive) {
+                    activeCompany = updatedActive;
+                    if (updatedActive.templates !== undefined) {
+                        const syncedTpls = normalizeTemplateList(updatedActive.templates);
+                        localStorage.setItem(TEMPLATE_KEY, JSON.stringify(syncedTpls));
+                        renderTemplates();
+                        renderQuickTemplateBar();
+                    }
+                }
+            }
         } else {
-            // Bulut tamamen boşsa yalnızca silinmemiş yerel şirketleri aktar
             const localList = (JSON.parse(localStorage.getItem("app_companies")) || [])
                 .filter(c => c && c.id && !deletedIds.includes(c.id));
             companies = localList;
@@ -1502,7 +1795,7 @@ function renderCompanyList() {
             activeCompany = c; document.getElementById("loginTitle").innerText = c.name;
             showPanel("panelLogin"); setTimeout(() => document.getElementById("loginPin").focus(), 100);
         };
-        div.innerHTML = `<span>${escapeHTML(c.name)}</span><span class="arrow-icon">➔</span>`;
+        div.innerHTML = `<span>${escapeHTML(c.name)}</span><span class="arrow-icon">${ICONS.arrowRight}</span>`;
         list.appendChild(div);
     });
 }
@@ -1515,7 +1808,7 @@ function createNewCompany() {
     const exists = companies.find(c => c.name.toLowerCase() === name.toLowerCase());
     if (exists) return alert("Bu isimde bir şirket zaten mevcut! Lütfen farklı bir ad seçin.");
 
-    const newComp = { id: "comp_" + Date.now(), name: name, pin: pin, lastNameUpdate: 0 };
+    const newComp = { id: "comp_" + Date.now(), name: name, pin: pin, lastNameUpdate: 0, templates: [] };
     companies.push(newComp);
     saveCompanyItem(newComp);
     renderCompanyList();
@@ -1555,7 +1848,7 @@ document.addEventListener("click", () => {
 function openSettingsModal() {
     document.getElementById("setCompName").value = activeCompany.name;
     document.getElementById("setCompPin").value = activeCompany.pin;
-    document.getElementById("themeSelector").value = localStorage.getItem("cepkasax_theme") || "light";
+    updateSingleThemeButtonUI(localStorage.getItem("cepkasax_theme") || "light");
     document.getElementById("settingsModal").classList.add("active");
 }
 function closeSettings() { document.getElementById("settingsModal").classList.remove("active"); }
@@ -1565,7 +1858,6 @@ function saveSettings() {
     const now = Date.now();
     const newName = document.getElementById("setCompName").value.trim();
     const newPin = document.getElementById("setCompPin").value.trim();
-    const selectedTheme = document.getElementById("themeSelector").value;
     
     if (!newName) return alert("Şirket adı boş olamaz!");
     if (!/^\d{6}$/.test(newPin)) return alert("Şifre 6 haneli rakam olmalıdır!");
@@ -1586,8 +1878,7 @@ function saveSettings() {
     const idx = companies.findIndex(c => c.id === activeCompany.id);
     if(idx > -1) companies[idx] = activeCompany;
     saveCompanyItem(activeCompany);
-    setTheme(selectedTheme);
-    document.getElementById("companyTitle").innerText = `🏢 ${activeCompany.name}`;
+    document.getElementById("companyTitleText").innerText = activeCompany.name;
     document.getElementById("sbCompanyName").innerText = activeCompany.name;
     closeSettings();
     alert("Bilgiler başarıyla güncellendi!");
@@ -1623,6 +1914,17 @@ function startApp(company) {
 
     STORAGE_KEY = "data_" + company.id;
     TEMPLATE_KEY = "templates_" + company.id;
+
+    // Şirket nesnesindeki bulut şablonlarını yerel depolama ile eşitle
+    const localTpls = normalizeTemplateList(JSON.parse(localStorage.getItem(TEMPLATE_KEY) || "[]"));
+    const compTpls = normalizeTemplateList(company.templates || []);
+    if (compTpls.length > 0) {
+        localStorage.setItem(TEMPLATE_KEY, JSON.stringify(compTpls));
+    } else if (localTpls.length > 0) {
+        company.templates = localTpls;
+        saveCompanyItem(company);
+    }
+
     document.getElementById("loginPage").style.display = "none";
     const appEl = document.getElementById("appContainer");
     appEl.style.display = "block";
@@ -1630,7 +1932,7 @@ function startApp(company) {
     
     const welcomeMsg = document.getElementById("welcomeMessage");
     const compTitle = document.getElementById("companyTitle");
-    compTitle.innerText = `🏢 ${company.name}`;
+    document.getElementById("companyTitleText").innerText = company.name;
     document.getElementById("sbCompanyName").innerText = company.name;
     
     welcomeMsg.style.opacity = "1";
@@ -1675,14 +1977,21 @@ function startApp(company) {
                 refreshActiveViews();
             });
 
-            activeTemplatesRef = db.ref('templates/' + company.id);
+            // Şablonları doğrudan companies/{id}/templates altından anlık dinle
+            activeTemplatesRef = db.ref('companies/' + company.id + '/templates');
             activeTemplatesRef.on('value', (snapshot) => {
                 const val = snapshot.val();
                 if (val) {
-                    const tplArr = Array.isArray(val) ? val.filter(Boolean) : Object.values(val).filter(Boolean);
+                    const tplArr = normalizeTemplateList(val);
                     localStorage.setItem(TEMPLATE_KEY, JSON.stringify(tplArr));
+                    if (activeCompany) activeCompany.templates = tplArr;
                     renderTemplates();
                     renderQuickTemplateBar();
+                } else {
+                    const currentLocal = getTemplates();
+                    if (currentLocal.length > 0) {
+                        db.ref('companies/' + company.id + '/templates').set(currentLocal).catch(() => {});
+                    }
                 }
             });
         };
@@ -1707,7 +2016,6 @@ function switchView(viewName) {
         }
     });
 
-    // Mobil sabit bar kontrolü
     const salesActionBtns = document.getElementById("salesActionBtns");
     if (salesActionBtns) {
         salesActionBtns.style.display = (viewName === 'sales') ? "flex" : "none";
@@ -1718,7 +2026,6 @@ function switchView(viewName) {
         document.body.classList.remove("history-active-mobile");
     }
 
-    // Sidebar ve Mobil sekme aktiflik durumları
     document.querySelectorAll('.sb-nav-btn, .mob-tab-btn').forEach(btn => {
         if (btn.getAttribute('data-tab') === viewName) btn.classList.add('active');
         else btn.classList.remove('active');
@@ -1836,18 +2143,32 @@ function money(val) { return new Intl.NumberFormat("tr-TR", { style: "currency",
 function showDate() { document.getElementById("todayDate").innerText = new Date().toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" }); }
 
 /* =========================================================
-   ÜRÜN ŞABLONLARI YÖNETİMİ
+   ÜRÜN ŞABLONLARI YÖNETİMİ (ÇOKLU CİHAZ SENKRONİZE)
    ========================================================= */
 function getTemplates() {
-    try { return JSON.parse(localStorage.getItem(TEMPLATE_KEY)) || []; }
-    catch { return []; }
+    try {
+        const raw = JSON.parse(localStorage.getItem(TEMPLATE_KEY) || "[]");
+        return normalizeTemplateList(raw);
+    } catch {
+        return [];
+    }
 }
 
 function saveTemplates(list) {
-    localStorage.setItem(TEMPLATE_KEY, JSON.stringify(list));
+    const cleanList = normalizeTemplateList(list);
+    localStorage.setItem(TEMPLATE_KEY, JSON.stringify(cleanList));
+
+    if (activeCompany) {
+        activeCompany.templates = cleanList;
+        const cIdx = companies.findIndex(c => c.id === activeCompany.id);
+        if (cIdx > -1) companies[cIdx] = activeCompany;
+        localStorage.setItem("app_companies", JSON.stringify(companies));
+    }
+
     if (USE_FIREBASE && db && activeCompany) {
         ensureAuth().then(() => {
-            db.ref('templates/' + activeCompany.id).set(list).catch(() => {});
+            db.ref('companies/' + activeCompany.id + '/templates').set(cleanList)
+                .catch(err => console.warn("Şablon senkronizasyon hatası:", err));
         });
     }
 }
@@ -1860,13 +2181,21 @@ function createTemplate() {
 
     if (!name) return alert("Şablon ürün adı giriniz!");
     const list = getTemplates();
-    list.push({
-        id: 'tpl_' + Date.now(),
+    const existingIdx = list.findIndex(t => t.name.toLowerCase() === name.toLowerCase());
+    const tplObj = {
+        id: existingIdx > -1 ? list[existingIdx].id : ('tpl_' + Date.now()),
         name: name,
         price: priceRaw !== "" ? Number(priceRaw) : "",
-        unit: unit || "adet",
-        defaultStock: stockRaw !== "" ? Number(stockRaw) : ""
-    });
+        unit: unit === "kg" ? "kg" : "adet",
+        defaultStock: stockRaw !== "" ? Math.max(0, Number(stockRaw)) : ""
+    };
+
+    if (existingIdx > -1) {
+        list[existingIdx] = tplObj;
+    } else {
+        list.push(tplObj);
+    }
+
     saveTemplates(list);
     document.getElementById("tplName").value = "";
     document.getElementById("tplPrice").value = "";
@@ -1881,20 +2210,40 @@ function saveProductAsTemplate(pIndex) {
     if (!prod || !prod.name || !prod.name.trim()) return alert("Şablon kaydetmek için önce ürün adını yazın!");
 
     const list = getTemplates();
-    const existing = list.find(t => t.name.toLowerCase() === prod.name.trim().toLowerCase());
-    if (existing) return alert("Bu ürün zaten şablonlarınızda kayıtlı!");
-
+    const cleanName = prod.name.trim();
     const draft = prod.draft || {};
-    list.push({
-        id: 'tpl_' + Date.now(),
-        name: prod.name.trim(),
-        price: draft.price !== "" && draft.price !== undefined ? Number(draft.price) : "",
-        unit: draft.unit || "adet",
-        defaultStock: prod.stock !== "" && prod.stock !== undefined ? Number(prod.stock) : ""
-    });
+    const existingIdx = list.findIndex(t => t.name.toLowerCase() === cleanName.toLowerCase());
+
+    const newTplData = {
+        id: existingIdx > -1 ? list[existingIdx].id : ('tpl_' + Date.now()),
+        name: cleanName,
+        price: (draft.price !== "" && draft.price !== undefined && draft.price !== null) ? Number(draft.price) : "",
+        unit: draft.unit === "kg" ? "kg" : "adet",
+        defaultStock: (prod.stock !== "" && prod.stock !== undefined && prod.stock !== null) ? Math.max(0, Number(prod.stock)) : ""
+    };
+
+    if (existingIdx > -1) {
+        list[existingIdx] = newTplData;
+        saveTemplates(list);
+        renderQuickTemplateBar();
+        renderTemplates();
+        alert(`"${cleanName}" şablonu güncel stok ve fiyatıyla güncellendi!`);
+        return;
+    }
+
+    list.push(newTplData);
     saveTemplates(list);
     renderQuickTemplateBar();
-    alert(`"${prod.name.trim()}" şablonlara kaydedildi!`);
+    renderTemplates();
+    alert(`"${cleanName}" şablonlara kaydedildi ve diğer cihazlarla eşitlendi!`);
+}
+
+function updateTemplateStock(idx, val) {
+    const list = getTemplates();
+    if (!list[idx]) return;
+    list[idx].defaultStock = val === "" ? "" : Math.max(0, Number(val));
+    saveTemplates(list);
+    renderQuickTemplateBar();
 }
 
 function deleteTemplate(idx) {
@@ -1912,11 +2261,11 @@ function addProductFromTemplate(tplId) {
     sales.push({
         id: 'prod_' + Date.now() + Math.floor(Math.random() * 100),
         name: tpl.name,
-        stock: tpl.defaultStock !== "" && tpl.defaultStock !== undefined ? tpl.defaultStock : "",
+        stock: tpl.defaultStock !== "" && tpl.defaultStock !== undefined ? Number(tpl.defaultStock) : "",
         transactions: [],
         draft: {
             customer: "",
-            price: tpl.price !== "" && tpl.price !== undefined ? tpl.price : "",
+            price: tpl.price !== "" && tpl.price !== undefined ? Number(tpl.price) : "",
             quantity: 0,
             unit: tpl.unit || "adet",
             shipping: "",
@@ -1939,11 +2288,11 @@ function applyAllTemplatesToToday() {
             sales.push({
                 id: 'prod_' + (Date.now() + i),
                 name: tpl.name,
-                stock: tpl.defaultStock !== "" && tpl.defaultStock !== undefined ? tpl.defaultStock : "",
+                stock: tpl.defaultStock !== "" && tpl.defaultStock !== undefined ? Number(tpl.defaultStock) : "",
                 transactions: [],
                 draft: {
                     customer: "",
-                    price: tpl.price !== "" && tpl.price !== undefined ? tpl.price : "",
+                    price: tpl.price !== "" && tpl.price !== undefined ? Number(tpl.price) : "",
                     quantity: 0,
                     unit: tpl.unit || "adet",
                     shipping: "",
@@ -1972,7 +2321,8 @@ function renderQuickTemplateBar() {
     bar.innerHTML = templates.map(tpl => `
         <button type="button" class="tpl-chip" onclick="addProductFromTemplate('${tpl.id}')">
             <span>+ ${escapeHTML(tpl.name)}</span>
-            ${tpl.price ? `<span style="color:#16a34a;">(${money(tpl.price)})</span>` : ''}
+            ${tpl.price !== "" ? `<span style="color:#16a34a;">(${money(tpl.price)})</span>` : ''}
+            ${tpl.defaultStock !== "" ? `<span style="color:var(--text-muted); font-size:11px;">[Stok: ${tpl.defaultStock}]</span>` : ''}
         </button>
     `).join('');
 }
@@ -1982,22 +2332,26 @@ function renderTemplates() {
     if (!container) return;
     const templates = getTemplates();
     if (templates.length === 0) {
-        container.innerHTML = `<div class="empty">Henüz kayıtlı ürün şablonu yok.<br>Yukarıdaki formdan veya ürün kartlarındaki "⭐ Şablon Yap" butonundan ekleyebilirsiniz.</div>`;
+        container.innerHTML = `<div class="empty">Henüz kayıtlı ürün şablonu yok.<br>Yukarıdaki formdan veya ürün kartlarındaki "Şablon Yap" butonundan ekleyebilirsiniz.</div>`;
         return;
     }
     container.innerHTML = templates.map((tpl, idx) => `
         <div class="panel-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:0;">
             <div>
                 <div style="font-weight:900; font-size:16px;">${escapeHTML(tpl.name)}</div>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-                    Birim: <b>${tpl.unit === 'kg' ? 'Kg' : 'Adet'}</b>
-                    ${tpl.price !== "" ? ` • Varsayılan Fiyat: <b>${money(tpl.price)}</b>` : ''}
-                    ${tpl.defaultStock !== "" ? ` • Stok: <b>${tpl.defaultStock}</b>` : ''}
+                <div style="font-size:12px; color:var(--text-muted); margin-top:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span>Birim: <b>${tpl.unit === 'kg' ? 'Kg' : 'Adet'}</b></span>
+                    ${tpl.price !== "" ? `<span>• Fiyat: <b>${money(tpl.price)}</b></span>` : ''}
+                    <span class="stock-pill" style="padding:2px 8px;">
+                        ${ICONS.box}
+                        <span>Stok:</span>
+                        <input type="number" class="stock-inline-input" placeholder="∞" min="0" value="${tpl.defaultStock !== "" ? tpl.defaultStock : ""}" onchange="updateTemplateStock(${idx}, this.value)">
+                    </span>
                 </div>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
                 <button type="button" class="btn-collect nakit" onclick="addProductFromTemplate('${tpl.id}')">+ Bugüne Ekle</button>
-                <button type="button" class="delete-btn" onclick="deleteTemplate(${idx})" title="Şablonu Sil">×</button>
+                <button type="button" class="delete-btn" onclick="deleteTemplate(${idx})" title="Şablonu Sil">${ICONS.trash}</button>
             </div>
         </div>
     `).join('');
@@ -2114,7 +2468,6 @@ function executeSaveTransaction(pIndex) {
 
     if (!product.transactions) product.transactions = [];
 
-    // Stok düşümü
     if (product.stock !== "" && product.stock !== undefined && product.stock !== null && !isNaN(Number(product.stock))) {
         product.stock = Math.max(0, Number(product.stock) - Number(draft.quantity));
     }
@@ -2228,7 +2581,6 @@ function deleteActiveTx() {
         const product = dayProducts[activeTxPIndex];
         if (product && product.transactions && product.transactions[activeTxTIndex]) {
             const removedTx = product.transactions[activeTxTIndex];
-            // Stok takibi varsa miktarı geri yükle
             if (product.stock !== "" && product.stock !== undefined && product.stock !== null && !isNaN(Number(product.stock))) {
                 product.stock = Number(product.stock) + (Number(removedTx.quantity) || 0);
             }
@@ -2312,15 +2664,16 @@ function renderVeresiye() {
                 <div class="veresiye-row-card">
                     <div style="cursor:pointer;" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')">
                         <div style="font-weight:900; font-size:15px;">${escapeHTML(item.customer)}</div>
-                        <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">
-                            📅 ${formatDate(item.day)} • <b>${escapeHTML(item.productName)}</b> (${item.quantity} ${item.unit})
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:4px; display:flex; align-items:center; gap:5px;">
+                            ${ICONS.calendar}
+                            <span>${formatDate(item.day)} • <b>${escapeHTML(item.productName)}</b> (${item.quantity} ${item.unit})</span>
                         </div>
                     </div>
                     <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                         <div style="font-weight:900; font-size:17px; color:#ef4444;">${money(item.total)}</div>
                         <div class="collect-actions">
-                            <button type="button" class="btn-collect nakit" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'nakit')">💵 Nakit Al</button>
-                            <button type="button" class="btn-collect kart" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'kart')">💳 Kart Al</button>
+                            <button type="button" class="btn-collect nakit" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'nakit')">${ICONS.cash}<span>Nakit Al</span></button>
+                            <button type="button" class="btn-collect kart" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'kart')">${ICONS.card}<span>Kart Al</span></button>
                         </div>
                     </div>
                 </div>
@@ -2334,7 +2687,10 @@ function renderVeresiye() {
             html += `
                 <div class="veresiye-row-card collected" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')" style="cursor:pointer;">
                     <div>
-                        <div style="font-weight:800; font-size:14px;">${escapeHTML(item.customer)} <span style="color:#16a34a; font-size:11px;">(✓ Tahsil Edildi)</span></div>
+                        <div style="font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px;">
+                            <span>${escapeHTML(item.customer)}</span>
+                            <span style="color:#16a34a; font-size:11px; display:inline-flex; align-items:center; gap:3px;">${ICONS.check}<span>Tahsil Edildi</span></span>
+                        </div>
                         <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
                             ${formatDate(item.day)} • ${escapeHTML(item.productName)} (${item.quantity} ${item.unit})
                         </div>
@@ -2424,7 +2780,6 @@ function renderStats() {
     const pctKart = totalRev > 0 ? Math.round((totalKart / totalRev) * 100) : 0;
     const pctVeresiye = totalRev > 0 ? Math.max(0, 100 - pctNakit - pctKart) : 0;
 
-    // SVG Günlük Ciro Grafiği
     const chartDays = dailyTotals.slice(-10);
     const maxDayVal = Math.max(...chartDays.map(d => d.total), 1);
     const svgW = 560;
@@ -2473,7 +2828,7 @@ function renderStats() {
 
         <div class="stats-grid">
             <div class="chart-box">
-                <h3 class="chart-title">📈 Günlük Ciro Trendi</h3>
+                <h3 class="chart-title">${ICONS.trendUp}<span>Günlük Ciro Trendi</span></h3>
                 <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; height:auto; overflow:visible;">
                     <line x1="0" y1="148" x2="${svgW}" y2="148" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1" />
                     ${barsSvg}
@@ -2481,23 +2836,23 @@ function renderStats() {
             </div>
 
             <div class="chart-box">
-                <h3 class="chart-title">💳 Ödeme Yöntemi Dağılımı</h3>
+                <h3 class="chart-title">${ICONS.card}<span>Ödeme Yöntemi Dağılımı</span></h3>
                 <div class="bar-row">
-                    <div class="bar-row-top"><span>💵 Nakit (%${pctNakit})</span><span>${money(totalNakit)}</span></div>
+                    <div class="bar-row-top"><span class="inline-ico-label">${ICONS.cash}<span>Nakit (%${pctNakit})</span></span><span>${money(totalNakit)}</span></div>
                     <div class="bar-track"><div class="bar-fill" style="width:${pctNakit}%; background:#22c55e;"></div></div>
                 </div>
                 <div class="bar-row">
-                    <div class="bar-row-top"><span>💳 Kart (%${pctKart})</span><span>${money(totalKart)}</span></div>
+                    <div class="bar-row-top"><span class="inline-ico-label">${ICONS.card}<span>Kart (%${pctKart})</span></span><span>${money(totalKart)}</span></div>
                     <div class="bar-track"><div class="bar-fill" style="width:${pctKart}%; background:#3b82f6;"></div></div>
                 </div>
                 <div class="bar-row" style="margin-bottom:0;">
-                    <div class="bar-row-top"><span>📒 Veresiye (%${pctVeresiye})</span><span>${money(totalVeresiye)}</span></div>
+                    <div class="bar-row-top"><span class="inline-ico-label">${ICONS.book}<span>Veresiye (%${pctVeresiye})</span></span><span>${money(totalVeresiye)}</span></div>
                     <div class="bar-track"><div class="bar-fill" style="width:${pctVeresiye}%; background:#ef4444;"></div></div>
                 </div>
             </div>
 
             <div class="chart-box">
-                <h3 class="chart-title">🏆 En Çok Ciro Getiren Ürünler</h3>
+                <h3 class="chart-title">${ICONS.award}<span>En Çok Ciro Getiren Ürünler</span></h3>
                 ${topProducts.map(([name, info]) => {
                     const pct = Math.round((info.revenue / maxProdRev) * 100);
                     return `
@@ -2510,7 +2865,7 @@ function renderStats() {
             </div>
 
             <div class="chart-box">
-                <h3 class="chart-title">👥 En Aktif Müşteriler</h3>
+                <h3 class="chart-title">${ICONS.users}<span>En Aktif Müşteriler</span></h3>
                 ${topCustomers.length === 0
                     ? `<div style="color:var(--text-muted); font-size:13px;">Müşteri adı girilmiş kayıt bulunamadı.</div>`
                     : topCustomers.map(([cName, sum]) => `
@@ -2580,7 +2935,6 @@ function renderDesktopSidePanels(todaySales) {
         `).join('');
     }
 
-    // Açık Veresiyeler Özeti
     const { openList } = getAllVeresiyeEntries();
     if (openVerEl) {
         if (openList.length === 0) {
@@ -2598,7 +2952,6 @@ function renderDesktopSidePanels(todaySales) {
         }
     }
 
-    // Düşük Stok Uyarıları
     if (stockWidgetEl && stockListEl) {
         if (lowStockProducts.length === 0) {
             stockWidgetEl.style.display = "none";
@@ -2691,15 +3044,16 @@ function renderSales() {
                 <div class="prod-header">
                     <input class="prod-name-input" placeholder="Ürün Adı (Örn: Elma)" value="${escapeHTML(product.name || "")}" 
                         oninput="updateDraft(${pIndex}, 'name', this.value)">
-                    <button type="button" class="delete-btn" onclick="deleteProduct(${pIndex})" title="Ürünü Sil">×</button>
+                    <button type="button" class="delete-btn" onclick="deleteProduct(${pIndex})" title="Ürünü Sil">${ICONS.trash}</button>
                 </div>
 
                 <div class="prod-meta-strip">
                     <div class="stock-pill ${stockClass}">
-                        <span>📦 Stok:</span>
+                        ${ICONS.box}
+                        <span>Stok:</span>
                         <input type="number" class="stock-inline-input" placeholder="∞" min="0" value="${stockVal}" onchange="updateProductStock(${pIndex}, this.value)">
                     </div>
-                    <button type="button" class="btn-save-tpl-mini" onclick="saveProductAsTemplate(${pIndex})" title="Bu ürünü hızlı şablonlara ekle">⭐ Şablon Yap</button>
+                    <button type="button" class="btn-save-tpl-mini" onclick="saveProductAsTemplate(${pIndex})" title="Bu ürünü hızlı şablonlara ekle">${ICONS.star}<span>Şablon Yap</span></button>
                 </div>
 
                 <div class="draft-area">
@@ -2732,11 +3086,11 @@ function renderSales() {
                     <div class="sale-row" style="margin-bottom:12px;">
                         <div class="payment-group">
                             <button type="button" class="pay-btn nakit ${draft.paymentMethod !== 'kart' && draft.paymentMethod !== 'veresiye' ? 'active' : ''}" 
-                                onclick="updateDraft(${pIndex}, 'paymentMethod', 'nakit')">💵 Nakit</button>
+                                onclick="updateDraft(${pIndex}, 'paymentMethod', 'nakit')">${ICONS.cash}<span>Nakit</span></button>
                             <button type="button" class="pay-btn kart ${draft.paymentMethod === 'kart' ? 'active' : ''}" 
-                                onclick="updateDraft(${pIndex}, 'paymentMethod', 'kart')">💳 Kart</button>
+                                onclick="updateDraft(${pIndex}, 'paymentMethod', 'kart')">${ICONS.card}<span>Kart</span></button>
                             <button type="button" class="pay-btn veresiye ${draft.paymentMethod === 'veresiye' ? 'active' : ''}" 
-                                onclick="updateDraft(${pIndex}, 'paymentMethod', 'veresiye')">📒 Veresiye</button>
+                                onclick="updateDraft(${pIndex}, 'paymentMethod', 'veresiye')">${ICONS.book}<span>Veresiye</span></button>
                         </div>
                     </div>
 
@@ -2748,7 +3102,7 @@ function renderSales() {
                         <div class="line-total" id="draft-total-${pIndex}">${money(draftTotal)}</div>
                     </div>
 
-                    <button type="button" class="btn-save-tx" onclick="saveTransaction(${pIndex})">SATIŞI KAYDET ✓</button>
+                    <button type="button" class="btn-save-tx" onclick="saveTransaction(${pIndex})"><span>SATIŞI KAYDET</span>${ICONS.check}</button>
                 </div>
 
                 ${txs.length > 0 ? `
@@ -2830,12 +3184,12 @@ function renderHistory() {
         const card = document.createElement("div"); card.className = "history-card";
         card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div class="history-date">📅 ${formatDate(day)}</div>
-                <button type="button" class="btn-small-pdf" onclick="generatePDF('${day}', '${day}')">📄 PDF Raporu</button>
+                <div class="history-date">${ICONS.calendar}<span>${formatDate(day)}</span></div>
+                <button type="button" class="btn-small-pdf" onclick="generatePDF('${day}', '${day}')">${ICONS.fileText}<span>PDF Raporu</span></button>
             </div>
             <div class="history-total">${money(dTotal)}</div>
             <div style="margin-top:4px; color:var(--text-muted); font-size:12px; font-weight:600;">Toplam ${txCount} Satış İşlemi</div>
-            <button type="button" class="btn-details" onclick="toggleDayDetails('${day}')">Satış Detaylarını Gör ⬇</button>
+            <button type="button" class="btn-details" onclick="toggleDayDetails('${day}')"><span>Satış Detaylarını Gör</span>${ICONS.chevronDown}</button>
             <div id="det_${day}" style="display:none; margin-top:10px; font-size:13px; background:var(--compact-bg); padding:10px; border-radius:8px;">
                 ${detailsHtml || '<div style="color:var(--text-muted);">Kayıt yok.</div>'}
             </div>
@@ -2921,7 +3275,7 @@ function generatePDF(startDay, endDay) {
 
     let htmlContent = `
         <div id="pdf-container-element">
-            <h2 style="color:#16a34a; border-bottom:2px solid #16a34a; padding-bottom:10px; margin-top:0;">🏢 ${escapeHTML(activeCompany.name)} - Satış Raporu</h2>
+            <h2 style="color:#16a34a; border-bottom:2px solid #16a34a; padding-bottom:10px; margin-top:0;">${escapeHTML(activeCompany.name)} - Satış Raporu</h2>
             <div style="color:#64748b; font-size:14px; margin-top:-6px; margin-bottom:20px;">
                 ${startDay && endDay && startDay !== endDay ? `Tarih Aralığı: ${formatDate(startDay)} - ${formatDate(endDay)}` : (startDay ? `Tarih: ${formatDate(startDay)}` : 'Tüm Zamanlar Raporu')}
             </div>
@@ -2931,7 +3285,7 @@ function generatePDF(startDay, endDay) {
     days.forEach(day => {
         let dTotal = 0; 
         let hasTransactions = false;
-        let dayTableHtml = `<h3 style="margin-top:25px; font-size:16px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">📅 ${formatDate(day)}</h3>
+        let dayTableHtml = `<h3 style="margin-top:25px; font-size:16px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">Tarih: ${formatDate(day)}</h3>
         <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:13px;">
             <tr style="background:#f8fafc;">
                 <th style="border:1px solid #cbd5e1; padding:8px; text-align:left; color:#0f172a;">Ürün</th>
@@ -2972,7 +3326,7 @@ function generatePDF(startDay, endDay) {
     document.getElementById("pdfRenderTarget").innerHTML = htmlContent;
     const shareBtn = document.getElementById("pdfShareBtn");
     if (shareBtn) {
-        shareBtn.style.display = (typeof navigator.share === "function") ? "inline-block" : "none";
+        shareBtn.style.display = (typeof navigator.share === "function") ? "inline-flex" : "none";
     }
     document.getElementById("pdfPreviewModal").classList.add("active");
 }
