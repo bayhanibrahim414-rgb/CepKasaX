@@ -92,7 +92,7 @@ html.dark-mode, body.dark-mode {
     --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+- { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
 input, textarea, select { user-select: auto !important; }
 html { background: var(--bg-main); min-height: 100%; overflow-x: hidden; }
 body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg-main); color: var(--text-main); min-height: 100%; overflow-x: hidden; touch-action: manipulation; transition: background 0.3s, color 0.3s; }
@@ -900,33 +900,37 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         margin-bottom: 18px;
     }
 
+    /* BİLGİSAYARDA GENEL TOPLAM CİRO ÜSTTE, NAKİT / KART / VERESİYE ALTINDA */
     .total-card {
         background: transparent;
         box-shadow: none;
         padding: 0;
         margin-top: 16px;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        display: flex;
+        flex-direction: column;
         gap: 12px;
     }
     .kpi-main-box {
         background: linear-gradient(135deg, #22c55e, #16a34a);
-        padding: 14px 16px;
+        padding: 16px 20px;
         border-radius: 16px;
         display: flex;
         flex-direction: column;
         justify-content: center;
+        width: 100%;
+        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
     }
     .kpi-main-box .total-price {
-        font-size: 24px;
+        font-size: 28px;
         margin: 4px 0 0;
     }
     .breakdown-grid {
-        grid-column: span 3;
+        display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        background: rgba(255, 255, 255, 0.08);
+        background: transparent;
         padding: 0;
         gap: 12px;
+        width: 100%;
     }
     .breakdown-grid > div {
         background: rgba(15, 23, 42, 0.55);
@@ -1629,6 +1633,8 @@ const FIREBASE_CONFIG = {
 let db = null;
 let activeSalesRef = null;
 let activeTemplatesRef = null;
+let activeDeletedTemplatesRef = null;
+let isSavingTemplates = false;
 
 function setSyncStatus(state, text) {
     const badge = document.getElementById("syncStatusBadge");
@@ -1691,6 +1697,21 @@ function markCompanyDeleted(id) {
     }
 }
 
+function getDeletedTemplateIds(companyId) {
+    if (!companyId) return [];
+    try { return JSON.parse(localStorage.getItem("deleted_templates_" + companyId)) || []; }
+    catch { return []; }
+}
+
+function markTemplateDeleted(companyId, tplId) {
+    if (!companyId || !tplId) return;
+    const list = getDeletedTemplateIds(companyId);
+    if (!list.includes(tplId)) {
+        list.push(tplId);
+        localStorage.setItem("deleted_templates_" + companyId, JSON.stringify(list));
+    }
+}
+
 function ensureAuth() {
     if (!USE_FIREBASE || !db) return Promise.resolve();
     if (firebase.auth().currentUser) return Promise.resolve(firebase.auth().currentUser);
@@ -1699,11 +1720,12 @@ function ensureAuth() {
         .then(() => firebase.auth().signInAnonymously());
 }
 
-function normalizeTemplateList(raw) {
+function normalizeTemplateList(raw, companyId = null) {
     if (!raw) return [];
+    const deletedTplIds = getDeletedTemplateIds(companyId || (activeCompany ? activeCompany.id : null));
     const arr = Array.isArray(raw) ? raw : Object.values(raw);
     return arr
-        .filter(t => t && typeof t === "object" && t.name)
+        .filter(t => t && typeof t === "object" && t.name && !deletedTplIds.includes(String(t.id)))
         .map((t, idx) => ({
             id: String(t.id || ('tpl_' + Date.now() + '_' + idx)),
             name: String(t.name).trim(),
@@ -1726,16 +1748,19 @@ function startCompanyListener() {
             companies = remoteList;
             localStorage.setItem("app_companies", JSON.stringify(companies));
 
-            if (activeCompany) {
+            if (activeCompany && !isSavingTemplates) {
                 const updatedActive = companies.find(c => c.id === activeCompany.id);
                 if (updatedActive) {
-                    activeCompany = updatedActive;
-                    if (updatedActive.templates !== undefined) {
-                        const syncedTpls = normalizeTemplateList(updatedActive.templates);
-                        localStorage.setItem(TEMPLATE_KEY, JSON.stringify(syncedTpls));
-                        renderTemplates();
-                        renderQuickTemplateBar();
+                    if (updatedActive.deletedTemplates && typeof updatedActive.deletedTemplates === "object") {
+                        Object.keys(updatedActive.deletedTemplates).forEach(delId => {
+                            if (updatedActive.deletedTemplates[delId]) markTemplateDeleted(activeCompany.id, delId);
+                        });
                     }
+                    activeCompany = updatedActive;
+                    const syncedTpls = normalizeTemplateList(updatedActive.templates || [], activeCompany.id);
+                    localStorage.setItem(TEMPLATE_KEY, JSON.stringify(syncedTpls));
+                    renderTemplates();
+                    renderQuickTemplateBar();
                 }
             }
         } else {
@@ -1808,7 +1833,7 @@ function createNewCompany() {
     const exists = companies.find(c => c.name.toLowerCase() === name.toLowerCase());
     if (exists) return alert("Bu isimde bir şirket zaten mevcut! Lütfen farklı bir ad seçin.");
 
-    const newComp = { id: "comp_" + Date.now(), name: name, pin: pin, lastNameUpdate: 0, templates: [] };
+    const newComp = { id: "comp_" + Date.now(), name: name, pin: pin, lastNameUpdate: 0, templates: {} };
     companies.push(newComp);
     saveCompanyItem(newComp);
     renderCompanyList();
@@ -1828,6 +1853,7 @@ function confirmLogout() {
 function logout() {
     if (activeSalesRef) { activeSalesRef.off(); activeSalesRef = null; }
     if (activeTemplatesRef) { activeTemplatesRef.off(); activeTemplatesRef = null; }
+    if (activeDeletedTemplatesRef) { activeDeletedTemplatesRef.off(); activeDeletedTemplatesRef = null; }
     const appEl = document.getElementById("appContainer");
     appEl.style.display = "none";
     appEl.classList.remove("is-open");
@@ -1893,6 +1919,7 @@ function requestDeleteActiveCompany() {
         localStorage.setItem("app_companies", JSON.stringify(companies));
         localStorage.removeItem("data_" + deletedId);
         localStorage.removeItem("templates_" + deletedId);
+        localStorage.removeItem("deleted_templates_" + deletedId);
         if (USE_FIREBASE && db) {
             ensureAuth().then(() => {
                 db.ref('companies/' + deletedId).remove().catch(() => {});
@@ -1911,19 +1938,19 @@ let firebaseDebounceTimer = null;
 function startApp(company) {
     if (activeSalesRef) { activeSalesRef.off(); activeSalesRef = null; }
     if (activeTemplatesRef) { activeTemplatesRef.off(); activeTemplatesRef = null; }
+    if (activeDeletedTemplatesRef) { activeDeletedTemplatesRef.off(); activeDeletedTemplatesRef = null; }
 
     STORAGE_KEY = "data_" + company.id;
     TEMPLATE_KEY = "templates_" + company.id;
 
-    // Şirket nesnesindeki bulut şablonlarını yerel depolama ile eşitle
-    const localTpls = normalizeTemplateList(JSON.parse(localStorage.getItem(TEMPLATE_KEY) || "[]"));
-    const compTpls = normalizeTemplateList(company.templates || []);
-    if (compTpls.length > 0) {
-        localStorage.setItem(TEMPLATE_KEY, JSON.stringify(compTpls));
-    } else if (localTpls.length > 0) {
-        company.templates = localTpls;
-        saveCompanyItem(company);
+    if (company.deletedTemplates && typeof company.deletedTemplates === "object") {
+        Object.keys(company.deletedTemplates).forEach(delId => {
+            if (company.deletedTemplates[delId]) markTemplateDeleted(company.id, delId);
+        });
     }
+
+    const compTpls = normalizeTemplateList(company.templates || [], company.id);
+    localStorage.setItem(TEMPLATE_KEY, JSON.stringify(compTpls));
 
     document.getElementById("loginPage").style.display = "none";
     const appEl = document.getElementById("appContainer");
@@ -1977,22 +2004,29 @@ function startApp(company) {
                 refreshActiveViews();
             });
 
-            // Şablonları doğrudan companies/{id}/templates altından anlık dinle
-            activeTemplatesRef = db.ref('companies/' + company.id + '/templates');
-            activeTemplatesRef.on('value', (snapshot) => {
-                const val = snapshot.val();
-                if (val) {
-                    const tplArr = normalizeTemplateList(val);
-                    localStorage.setItem(TEMPLATE_KEY, JSON.stringify(tplArr));
-                    if (activeCompany) activeCompany.templates = tplArr;
+            activeDeletedTemplatesRef = db.ref('companies/' + company.id + '/deletedTemplates');
+            activeDeletedTemplatesRef.on('value', (snapshot) => {
+                const delMap = snapshot.val();
+                if (delMap && typeof delMap === "object") {
+                    Object.keys(delMap).forEach(delId => {
+                        if (delMap[delId]) markTemplateDeleted(company.id, delId);
+                    });
+                    const cleaned = normalizeTemplateList(getTemplates(), company.id);
+                    localStorage.setItem(TEMPLATE_KEY, JSON.stringify(cleaned));
                     renderTemplates();
                     renderQuickTemplateBar();
-                } else {
-                    const currentLocal = getTemplates();
-                    if (currentLocal.length > 0) {
-                        db.ref('companies/' + company.id + '/templates').set(currentLocal).catch(() => {});
-                    }
                 }
+            });
+
+            activeTemplatesRef = db.ref('companies/' + company.id + '/templates');
+            activeTemplatesRef.on('value', (snapshot) => {
+                if (isSavingTemplates) return;
+                const val = snapshot.val();
+                const tplArr = normalizeTemplateList(val || [], company.id);
+                localStorage.setItem(TEMPLATE_KEY, JSON.stringify(tplArr));
+                if (activeCompany) activeCompany.templates = val || {};
+                renderTemplates();
+                renderQuickTemplateBar();
             });
         };
 
@@ -2143,33 +2177,93 @@ function money(val) { return new Intl.NumberFormat("tr-TR", { style: "currency",
 function showDate() { document.getElementById("todayDate").innerText = new Date().toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" }); }
 
 /* =========================================================
-   ÜRÜN ŞABLONLARI YÖNETİMİ (ÇOKLU CİHAZ SENKRONİZE)
+   ÜRÜN ŞABLONLARI YÖNETİMİ (ÇOKLU CİHAZ SENKRONİZE + STOK ENTEGRE)
    ========================================================= */
 function getTemplates() {
     try {
         const raw = JSON.parse(localStorage.getItem(TEMPLATE_KEY) || "[]");
-        return normalizeTemplateList(raw);
+        return normalizeTemplateList(raw, activeCompany ? activeCompany.id : null);
     } catch {
         return [];
     }
 }
 
+function buildTemplatesObjectMap(list) {
+    const obj = {};
+    list.forEach(item => {
+        if (item && item.id) obj[item.id] = item;
+    });
+    return obj;
+}
+
 function saveTemplates(list) {
-    const cleanList = normalizeTemplateList(list);
+    const compId = activeCompany ? activeCompany.id : null;
+    const cleanList = normalizeTemplateList(list, compId);
     localStorage.setItem(TEMPLATE_KEY, JSON.stringify(cleanList));
 
+    const templatesMap = buildTemplatesObjectMap(cleanList);
     if (activeCompany) {
-        activeCompany.templates = cleanList;
+        activeCompany.templates = templatesMap;
         const cIdx = companies.findIndex(c => c.id === activeCompany.id);
         if (cIdx > -1) companies[cIdx] = activeCompany;
         localStorage.setItem("app_companies", JSON.stringify(companies));
     }
 
     if (USE_FIREBASE && db && activeCompany) {
+        isSavingTemplates = true;
         ensureAuth().then(() => {
-            db.ref('companies/' + activeCompany.id + '/templates').set(cleanList)
-                .catch(err => console.warn("Şablon senkronizasyon hatası:", err));
+            return db.ref('companies/' + activeCompany.id + '/templates')
+                .set(cleanList.length > 0 ? templatesMap : null);
+        }).catch(err => {
+            console.warn("Şablon senkronizasyon hatası:", err);
+        }).finally(() => {
+            setTimeout(() => { isSavingTemplates = false; }, 450);
         });
+    }
+}
+
+function findMatchingTemplateIndex(templates, product) {
+    if (!product) return -1;
+    if (product.templateId) {
+        const byId = templates.findIndex(t => t.id === product.templateId);
+        if (byId > -1) return byId;
+    }
+    const cleanName = (product.name || "").trim().toLowerCase();
+    if (!cleanName) return -1;
+    return templates.findIndex(t => (t.name || "").trim().toLowerCase() === cleanName);
+}
+
+function syncTemplateStockDelta(product, deltaQty) {
+    if (!product || !deltaQty) return;
+    const templates = getTemplates();
+    const idx = findMatchingTemplateIndex(templates, product);
+    if (idx === -1) return;
+
+    const tpl = templates[idx];
+    if (tpl.defaultStock !== "" && tpl.defaultStock !== undefined && tpl.defaultStock !== null && !isNaN(Number(tpl.defaultStock))) {
+        tpl.defaultStock = Math.max(0, Number(tpl.defaultStock) + Number(deltaQty));
+        saveTemplates(templates);
+        renderQuickTemplateBar();
+        if (document.getElementById("templatesPage") && document.getElementById("templatesPage").classList.contains("active")) {
+            renderTemplates();
+        }
+    }
+}
+
+function syncTemplateStockAbsolute(product, newStockVal) {
+    if (!product) return;
+    const templates = getTemplates();
+    const idx = findMatchingTemplateIndex(templates, product);
+    if (idx === -1) return;
+
+    const tpl = templates[idx];
+    if (tpl.defaultStock !== "" && tpl.defaultStock !== undefined && tpl.defaultStock !== null && !isNaN(Number(tpl.defaultStock))) {
+        tpl.defaultStock = newStockVal === "" ? "" : Math.max(0, Number(newStockVal));
+        saveTemplates(templates);
+        renderQuickTemplateBar();
+        if (document.getElementById("templatesPage") && document.getElementById("templatesPage").classList.contains("active")) {
+            renderTemplates();
+        }
     }
 }
 
@@ -2213,14 +2307,18 @@ function saveProductAsTemplate(pIndex) {
     const cleanName = prod.name.trim();
     const draft = prod.draft || {};
     const existingIdx = list.findIndex(t => t.name.toLowerCase() === cleanName.toLowerCase());
+    const tplId = existingIdx > -1 ? list[existingIdx].id : ('tpl_' + Date.now());
 
     const newTplData = {
-        id: existingIdx > -1 ? list[existingIdx].id : ('tpl_' + Date.now()),
+        id: tplId,
         name: cleanName,
         price: (draft.price !== "" && draft.price !== undefined && draft.price !== null) ? Number(draft.price) : "",
         unit: draft.unit === "kg" ? "kg" : "adet",
         defaultStock: (prod.stock !== "" && prod.stock !== undefined && prod.stock !== null) ? Math.max(0, Number(prod.stock)) : ""
     };
+
+    prod.templateId = tplId;
+    saveTodaySales(sales, true);
 
     if (existingIdx > -1) {
         list[existingIdx] = newTplData;
@@ -2241,15 +2339,67 @@ function saveProductAsTemplate(pIndex) {
 function updateTemplateStock(idx, val) {
     const list = getTemplates();
     if (!list[idx]) return;
-    list[idx].defaultStock = val === "" ? "" : Math.max(0, Number(val));
+    const tpl = list[idx];
+    const parsedStock = val === "" ? "" : Math.max(0, Number(val));
+    tpl.defaultStock = parsedStock;
     saveTemplates(list);
     renderQuickTemplateBar();
+
+    // Bugünkü listede aynı şablona ait ürün varsa stoğunu da güncelle
+    const todaySales = getTodaySales();
+    let changedToday = false;
+    todaySales.forEach(p => {
+        const isMatch = (p.templateId && p.templateId === tpl.id) ||
+                        ((p.name || "").trim().toLowerCase() === tpl.name.trim().toLowerCase());
+        if (isMatch && p.stock !== "" && p.stock !== undefined && p.stock !== null) {
+            p.stock = parsedStock;
+            changedToday = true;
+        }
+    });
+    if (changedToday) {
+        saveTodaySales(todaySales, false);
+        renderDesktopSidePanels(todaySales);
+    }
 }
 
 function deleteTemplate(idx) {
     const list = getTemplates();
+    const target = list[idx];
+    if (!target) return;
+
+    const compId = activeCompany ? activeCompany.id : null;
+    if (compId && target.id) {
+        markTemplateDeleted(compId, target.id);
+    }
+
     list.splice(idx, 1);
-    saveTemplates(list);
+    const templatesMap = buildTemplatesObjectMap(list);
+    localStorage.setItem(TEMPLATE_KEY, JSON.stringify(list));
+
+    if (activeCompany) {
+        activeCompany.templates = templatesMap;
+        if (!activeCompany.deletedTemplates) activeCompany.deletedTemplates = {};
+        if (target.id) activeCompany.deletedTemplates[target.id] = true;
+        const cIdx = companies.findIndex(c => c.id === activeCompany.id);
+        if (cIdx > -1) companies[cIdx] = activeCompany;
+        localStorage.setItem("app_companies", JSON.stringify(companies));
+    }
+
+    if (USE_FIREBASE && db && compId && target.id) {
+        isSavingTemplates = true;
+        ensureAuth().then(() => {
+            return Promise.all([
+                db.ref('companies/' + compId + '/deletedTemplates/' + target.id).set(true),
+                db.ref('companies/' + compId + '/templates/' + target.id).remove(),
+                db.ref('templates/' + compId).remove()
+            ]);
+        }).catch(err => {
+            console.warn("Şablon silme senkronizasyon hatası:", err);
+        }).finally(() => {
+            setTimeout(() => { isSavingTemplates = false; }, 500);
+        });
+    }
+
     renderTemplates();
     renderQuickTemplateBar();
 }
@@ -2260,6 +2410,7 @@ function addProductFromTemplate(tplId) {
     const sales = getTodaySales();
     sales.push({
         id: 'prod_' + Date.now() + Math.floor(Math.random() * 100),
+        templateId: tpl.id,
         name: tpl.name,
         stock: tpl.defaultStock !== "" && tpl.defaultStock !== undefined ? Number(tpl.defaultStock) : "",
         transactions: [],
@@ -2287,6 +2438,7 @@ function applyAllTemplatesToToday() {
         if (!alreadyToday) {
             sales.push({
                 id: 'prod_' + (Date.now() + i),
+                templateId: tpl.id,
                 name: tpl.name,
                 stock: tpl.defaultStock !== "" && tpl.defaultStock !== undefined ? Number(tpl.defaultStock) : "",
                 transactions: [],
@@ -2399,8 +2551,10 @@ function updateProductStock(pIndex, val) {
     isTyping = true;
     const sales = getTodaySales();
     if (!sales[pIndex]) return;
-    sales[pIndex].stock = val === "" ? "" : Math.max(0, Number(val));
+    const newStock = val === "" ? "" : Math.max(0, Number(val));
+    sales[pIndex].stock = newStock;
     saveTodaySales(sales, true);
+    syncTemplateStockAbsolute(sales[pIndex], newStock);
     renderDesktopSidePanels(sales);
     clearTimeout(window.typingTimer);
     window.typingTimer = setTimeout(() => { isTyping = false; }, 1200);
@@ -2467,10 +2621,14 @@ function executeSaveTransaction(pIndex) {
     const draft = product.draft || { customer: "", price: "", quantity: 0, unit: "adet", shipping: "", paymentMethod: "nakit" };
 
     if (!product.transactions) product.transactions = [];
+    const soldQty = Number(draft.quantity) || 0;
 
     if (product.stock !== "" && product.stock !== undefined && product.stock !== null && !isNaN(Number(product.stock))) {
-        product.stock = Math.max(0, Number(product.stock) - Number(draft.quantity));
+        product.stock = Math.max(0, Number(product.stock) - soldQty);
     }
+
+    // Eşleşen ürün şablonunun stoğundan da eksilt
+    syncTemplateStockDelta(product, -soldQty);
 
     product.transactions.push({
         id: 'tx_' + Date.now(),
@@ -2581,9 +2739,11 @@ function deleteActiveTx() {
         const product = dayProducts[activeTxPIndex];
         if (product && product.transactions && product.transactions[activeTxTIndex]) {
             const removedTx = product.transactions[activeTxTIndex];
+            const restoredQty = Number(removedTx.quantity) || 0;
             if (product.stock !== "" && product.stock !== undefined && product.stock !== null && !isNaN(Number(product.stock))) {
-                product.stock = Number(product.stock) + (Number(removedTx.quantity) || 0);
+                product.stock = Number(product.stock) + restoredQty;
             }
+            syncTemplateStockDelta(product, restoredQty);
             product.transactions.splice(activeTxTIndex, 1);
             saveDaySales(activeTxDay, dayProducts, false);
         }
