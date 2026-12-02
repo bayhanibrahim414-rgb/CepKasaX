@@ -92,10 +92,32 @@ html.dark-mode, body.dark-mode {
     --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
-- { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+*, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
 input, textarea, select { user-select: auto !important; }
-html { background: var(--bg-main); min-height: 100%; overflow-x: hidden; }
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--bg-main); color: var(--text-main); min-height: 100%; overflow-x: hidden; touch-action: manipulation; transition: background 0.3s, color 0.3s; }
+html {
+    background: var(--bg-main);
+    min-height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100%;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    transition: background 0.3s, color 0.3s;
+}
 
 .ui-ico {
     display: inline-flex;
@@ -132,16 +154,33 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ar
 }
 
 @keyframes ambientAura {
-    0%, 100% { opacity: 0.55; transform: scale(0.96); }
-    50% { opacity: 1; transform: scale(1.06); }
+    0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.96); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
 }
 
-#loginPage { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--login-bg); display: flex; justify-content: center; align-items: center; z-index: 9999; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); transition: background 0.3s; overflow-y: auto; }
+#loginPage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--login-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    transition: background 0.3s;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
 #loginPage::before {
     content: "";
     position: fixed;
-    width: 520px;
-    height: 520px;
+    top: 50%;
+    left: 50%;
+    width: min(520px, 100vw);
+    height: min(520px, 100vw);
+    transform: translate(-50%, -50%);
     border-radius: 50%;
     background: radial-gradient(circle, rgba(34, 197, 94, 0.22) 0%, rgba(34, 197, 94, 0.06) 45%, transparent 72%);
     pointer-events: none;
@@ -153,6 +192,7 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ar
     z-index: 1;
     width: 100%;
     max-width: 410px;
+    margin: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -162,11 +202,25 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ar
     display: none;
 }
 
-.glass-panel { position: relative; z-index: 1; background: var(--login-panel-bg); border: 1px solid var(--login-panel-border); padding: 30px 25px; border-radius: 24px; width: 100%; max-width: 410px; text-align: center; color: var(--login-text); display: none; transition: background 0.3s, color 0.3s; animation: panelBreathGlow 3.6s ease-in-out infinite; }
+.glass-panel {
+    position: relative;
+    z-index: 1;
+    background: var(--login-panel-bg);
+    border: 1px solid var(--login-panel-border);
+    padding: 26px 20px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 410px;
+    text-align: center;
+    color: var(--login-text);
+    display: none;
+    transition: background 0.3s, color 0.3s;
+    animation: panelBreathGlow 3.6s ease-in-out infinite;
+}
 .glass-panel.active { display: block; }
 
 .brand-title {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 900;
     margin-top: 0;
     margin-bottom: 5px;
@@ -205,7 +259,7 @@ body.dark-mode .sync-pill.ok { color: #4ade80; }
 }
 .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-.search-wrapper { position: relative; margin-bottom: 15px; }
+.search-wrapper { position: relative; margin-bottom: 15px; width: 100%; }
 .search-icon {
     position: absolute;
     left: 14px;
@@ -221,7 +275,18 @@ body.dark-mode .sync-pill.ok { color: #4ade80; }
 #searchInput::placeholder { color: var(--login-subtext); }
 #searchInput:focus { border-color: #22c55e; background: rgba(34, 197, 94, 0.2); box-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
 
-.glass-input { width: 100%; background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 14px; border-radius: 12px; font-size: 15px; outline: none; transition: all 0.3s ease; }
+.glass-input {
+    width: 100%;
+    max-width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
 #loginPage .glass-input { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--login-panel-border); color: var(--login-text); }
 body.light-mode #loginPage .glass-input { background: rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.1); color: var(--login-text); }
 .glass-input.with-icon { padding-left: 42px; }
@@ -258,19 +323,32 @@ body.dark-mode .btn-glass.danger:hover {
 }
 
 .company-list { max-height: 240px; overflow-y: auto; text-align: left; }
-.company-item { display: flex; justify-content: space-between; align-items: center; background: rgba(128, 128, 128, 0.08); padding: 14px 15px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; border: 1px solid transparent; transition: 0.2s; }
+.company-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(128, 128, 128, 0.08); padding: 13px 14px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; border: 1px solid transparent; transition: 0.2s; }
 .company-item:hover { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.08); }
-.company-item span:first-child { flex-grow: 1; font-weight: 600; font-size: 16px; color: var(--login-text); }
-.arrow-icon { color: #22c55e; display: inline-flex; align-items: center; }
+.company-item span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 15px; color: var(--login-text); }
+.arrow-icon { color: #22c55e; display: inline-flex; align-items: center; flex-shrink: 0; }
 
 /* MODAL YAPI */
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: none; justify-content: center; align-items: center; z-index: 100000; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); backdrop-filter: blur(4px); }
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100000;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    backdrop-filter: blur(4px);
+    overflow-y: auto;
+}
 .modal-overlay.active { display: flex; }
-.modal-panel { padding: 28px 24px; margin: 0; position: relative; animation: none; border-color: var(--border-color); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); background: var(--bg-card); color: var(--text-main); }
+.modal-panel { width: 100%; max-width: 410px; padding: 24px 20px; margin: auto; position: relative; animation: none; border-color: var(--border-color); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); background: var(--bg-card); color: var(--text-main); }
 .modal-panel p { color: var(--text-muted); font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
 
 /* ANA UYGULAMA VE ÇOKLU CİHAZ MİMARİSİ */
-#appContainer { display: none; background: var(--bg-main); min-height: 100vh; }
+#appContainer { display: none; background: var(--bg-main); min-height: 100vh; width: 100%; overflow-x: hidden; }
 
 /* SOL NAVİGASYON KENAR ÇUBUĞU (TABLET & BİLGİSAYAR) */
 .desktop-sidebar { display: none; }
@@ -278,14 +356,33 @@ body.dark-mode .btn-glass.danger:hover {
 /* SAĞ CANLI İŞLEM & VERESİYE PANELİ (BİLGİSAYAR) */
 .desktop-right-panel { display: none; }
 
-.app { max-width: 650px; margin: auto; min-height: 100vh; padding-bottom: calc(210px + env(safe-area-inset-bottom, 0px)); background: var(--bg-main); }
+.app { width: 100%; max-width: 650px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(205px + env(safe-area-inset-bottom, 0px)); background: var(--bg-main); }
 
-.header { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: calc(24px + env(safe-area-inset-top, 0px)) 20px 20px; border-radius: 0 0 28px 28px; box-shadow: 0 8px 30px rgba(15,23,42,.2); position: relative; }
-.header-top { display: flex; justify-content: space-between; align-items: center; min-height: 46px; gap: 12px; }
-.header-actions { display: flex; gap: 8px; position: relative; align-items: center; }
-.btn-exit { background: rgba(255,255,255,0.12); border: none; color: white; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+.header { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: calc(20px + env(safe-area-inset-top, 0px)) 18px 18px; border-radius: 0 0 26px 26px; box-shadow: 0 8px 30px rgba(15,23,42,.2); position: relative; }
+.header-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 10px; }
+.header-actions { display: flex; gap: 8px; position: relative; align-items: center; flex-shrink: 0; }
+.btn-exit { background: rgba(255,255,255,0.12); border: none; color: white; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; flex-shrink: 0; }
 .btn-exit:hover { background: rgba(255,255,255,0.22); }
-.date { margin-top: 6px; opacity: .85; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.date { margin-top: 6px; opacity: .85; font-size: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+#companyTitle {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    min-width: 0;
+    max-width: 100%;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+#companyTitleText {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
 .live-cloud-tag {
     display: inline-flex;
@@ -306,19 +403,20 @@ body.dark-mode .btn-glass.danger:hover {
     background: #4ade80;
 }
 
-.dropdown-menu { position: absolute; top: 42px; right: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); overflow: hidden; display: none; z-index: 100; min-width: 220px; }
+.dropdown-menu { position: absolute; top: 42px; right: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); overflow: hidden; display: none; z-index: 100; min-width: 210px; max-width: calc(100vw - 32px); }
 .dropdown-menu.active { display: block; }
 .dropdown-menu button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 13px 15px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: var(--text-main); cursor: pointer; border-bottom: 1px solid var(--border-color); }
 .dropdown-menu button:last-child { border-bottom: none; }
 .dropdown-menu button:hover { background: var(--draft-bg); }
 
 /* CİRO KIRILIM KARTI */
-.total-card { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; margin-top: 16px; padding: 16px 18px; border-radius: 20px; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.25); }
-.total-label { font-size: 12px; opacity: .92; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
-.total-price { font-size: 28px; font-weight: 900; margin: 4px 0 12px; }
-.breakdown-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; background: rgba(0,0,0,0.16); padding: 10px; border-radius: 14px; font-size: 12px; font-weight: 600; text-align: center; }
-.breakdown-grid div .bk-title { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-.breakdown-grid div span.bk-val { display: block; font-size: 14px; font-weight: 800; margin-top: 3px; }
+.total-card { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; margin-top: 14px; padding: 14px 16px; border-radius: 20px; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.25); width: 100%; }
+.total-label { font-size: 11px; opacity: .92; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+.total-price { font-size: clamp(22px, 6.5vw, 28px); font-weight: 900; margin: 4px 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.breakdown-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: rgba(0,0,0,0.16); padding: 9px 8px; border-radius: 14px; font-size: 11px; font-weight: 600; text-align: center; }
+.breakdown-grid > div { min-width: 0; }
+.breakdown-grid div .bk-title { display: inline-flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; }
+.breakdown-grid div span.bk-val { display: block; font-size: clamp(11px, 3.3vw, 14px); font-weight: 800; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bk-nakit span.bk-val { color: #dcfce7; }
 .bk-kart span.bk-val { color: #bfdbfe; }
 .bk-veresiye span.bk-val { color: #fecaca; }
@@ -328,8 +426,9 @@ body.dark-mode .btn-glass.danger:hover {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding: 12px 18px 4px;
+    padding: 12px 16px 4px;
     scrollbar-width: none;
+    width: 100%;
 }
 .mobile-nav-strip::-webkit-scrollbar { display: none; }
 .mob-tab-btn {
@@ -337,7 +436,7 @@ body.dark-mode .btn-glass.danger:hover {
     border: 1px solid var(--border-color);
     background: var(--bg-card);
     color: var(--text-muted);
-    padding: 9px 14px;
+    padding: 8px 12px;
     border-radius: 12px;
     font-size: 13px;
     font-weight: 700;
@@ -367,16 +466,16 @@ body.dark-mode .mob-tab-btn.active {
     border-radius: 999px;
 }
 
-.content { padding: 14px 18px 18px; }
+.content { padding: 12px 16px 18px; width: 100%; }
 .section-header-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin: 6px 0 14px;
+    gap: 10px;
+    margin: 4px 0 12px;
     flex-wrap: wrap;
 }
-.section-title { font-size: 18px; font-weight: 800; margin: 0; color: var(--text-main); display: inline-flex; align-items: center; gap: 8px; }
+.section-title { font-size: 17px; font-weight: 800; margin: 0; color: var(--text-main); display: inline-flex; align-items: center; gap: 8px; }
 
 /* HIZLI ŞABLON ÇİPLERİ */
 .quick-template-bar {
@@ -410,13 +509,14 @@ body.dark-mode .mob-tab-btn.active {
 /* ÜRÜN KARTLARI IZGARASI */
 .products-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: 100%;
 }
 
-.product-card { background: var(--bg-card); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); position: relative; transition: background 0.3s, border 0.3s, transform 0.2s; display: flex; flex-direction: column; }
+.product-card { background: var(--bg-card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); position: relative; transition: background 0.3s, border 0.3s, transform 0.2s; display: flex; flex-direction: column; min-width: 0; width: 100%; }
 .prod-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 2px dashed var(--border-color); padding-bottom: 10px; gap: 8px; }
-.prod-name-input { width: 100%; border: none; font-size: 18px; font-weight: 900; color: var(--text-main); outline: none; background: transparent; min-width: 0; }
+.prod-name-input { flex: 1; width: 100%; min-width: 0; border: none; font-size: 17px; font-weight: 900; color: var(--text-main); outline: none; background: transparent; }
 .prod-name-input::placeholder { color: var(--text-muted); font-weight: 600; }
 
 .prod-meta-strip {
@@ -464,7 +564,7 @@ body.dark-mode .stock-pill.out {
     color: var(--text-main);
     border-radius: 6px;
     padding: 2px 5px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     text-align: center;
     outline: none;
@@ -473,39 +573,41 @@ body.dark-mode .stock-pill.out {
     background: transparent;
     border: 1px solid var(--border-color);
     color: var(--text-muted);
-    padding: 5px 10px;
+    padding: 6px 10px;
     border-radius: 8px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.2s;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    white-space: nowrap;
 }
 .btn-save-tpl-mini:hover {
     border-color: #22c55e;
     color: #16a34a;
 }
 
-.delete-btn { width: 30px; height: 30px; border: none; border-radius: 8px; background: #fee2e2; color: #dc2626; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.delete-btn { width: 32px; height: 32px; border: none; border-radius: 8px; background: #fee2e2; color: #dc2626; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
 /* TASLAK FORM */
-.draft-area { background: var(--draft-bg); border: 1px solid var(--border-color); padding: 12px; border-radius: 14px; margin-bottom: 5px; }
-.sale-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
-.input { width: 100%; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none; transition: 0.2s; }
+.draft-area { background: var(--draft-bg); border: 1px solid var(--border-color); padding: 11px; border-radius: 14px; margin-bottom: 5px; width: 100%; }
+.sale-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; width: 100%; }
+.sale-row > div { min-width: 0; }
+.input { width: 100%; max-width: 100%; min-width: 0; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); padding: 10px 11px; border-radius: 10px; font-size: 16px; outline: none; transition: 0.2s; }
 .input:focus { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.12); }
 .small-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
-.line-total { font-weight: 900; color: var(--text-main); font-size: 16px; text-align: right; }
+.line-total { font-weight: 900; color: var(--text-main); font-size: 16px; text-align: right; white-space: nowrap; }
 
-.unit-qty-group { display: flex; align-items: center; border: 1px solid var(--border-color); background: var(--input-bg); border-radius: 10px; overflow: hidden; height: 42px; }
-.unit-select { border: none; background: transparent; border-right: 1px solid var(--border-color); padding: 0 4px; font-weight: bold; color: var(--text-main); outline: none; font-size: 12px; height: 100%; }
-.qty-btn { background: var(--compact-bg); border: none; width: 32px; height: 100%; font-size: 18px; font-weight: bold; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.unit-qty-group { display: flex; align-items: center; border: 1px solid var(--border-color); background: var(--input-bg); border-radius: 10px; overflow: hidden; height: 42px; width: 100%; min-width: 0; }
+.unit-select { border: none; background: transparent; border-right: 1px solid var(--border-color); padding: 0 3px; font-weight: bold; color: var(--text-main); outline: none; font-size: 13px; height: 100%; flex-shrink: 0; }
+.qty-btn { background: var(--compact-bg); border: none; width: 28px; height: 100%; font-size: 17px; font-weight: bold; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
 .qty-btn:active { opacity: 0.7; }
-.qty-input { width: 100%; border: none; background: transparent; color: var(--text-main); text-align: center; font-size: 15px; font-weight: 700; outline: none; padding: 0; -moz-appearance: textfield; }
+.qty-input { flex: 1; min-width: 34px; width: 100%; border: none; background: transparent; color: var(--text-main); text-align: center; font-size: 16px; font-weight: 700; outline: none; padding: 0 2px; -moz-appearance: textfield; }
 
-.payment-group { display: flex; gap: 6px; flex: 1; }
-.pay-btn { flex: 1; padding: 10px 0; border: 1px solid var(--border-color); background: var(--input-bg); border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.payment-group { display: flex; gap: 6px; flex: 1; width: 100%; min-width: 0; }
+.pay-btn { flex: 1; min-width: 0; padding: 10px 4px; border: 1px solid var(--border-color); background: var(--input-bg); border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
 .pay-btn.active.nakit { background: #22c55e; color: white; border-color: #22c55e; }
 .pay-btn.active.kart { background: #3b82f6; color: white; border-color: #3b82f6; }
 .pay-btn.active.veresiye { background: #ef4444; color: white; border-color: #ef4444; }
@@ -517,7 +619,7 @@ body.dark-mode .btn-save-tx { background: #22c55e; color: #052e16; }
 /* KOMPAKT SATIŞ LİSTESİ */
 .tx-list-container { margin-top: 14px; border-top: 2px dashed var(--border-color); padding-top: 12px; }
 .tx-list { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; padding-right: 4px; }
-.compact-tx { background: var(--compact-bg); border: 1px solid var(--border-color); padding: 10px 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; gap: 8px; }
+.compact-tx { background: var(--compact-bg); border: 1px solid var(--border-color); padding: 10px 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; gap: 8px; min-width: 0; }
 .compact-tx:hover { border-color: #22c55e; }
 .compact-tx:active { transform: scale(0.98); }
 
@@ -526,20 +628,20 @@ body.dark-mode .btn-save-tx { background: #22c55e; color: #052e16; }
 .pay-dot.kart { background: #3b82f6; }
 .pay-dot.veresiye { background: #ef4444; }
 
-.btn { border: none; border-radius: 12px; padding: 14px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 8px; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn { border: none; border-radius: 12px; padding: 13px 14px; width: 100%; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-add { background: #0f172a; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
 body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 .btn-history { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); }
 .btn-excel { background: #16a34a; color: white; }
 .btn-pdf { background: #dc2626; color: white; }
-.btn-small-pdf { background: #ef4444; color: white; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-.btn-details { width: 100%; background: var(--compact-bg); border: 1px solid var(--border-color); padding: 9px; margin-top: 10px; border-radius: 8px; font-weight: bold; color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-small-pdf { background: #ef4444; color: white; border: none; padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.btn-details { width: 100%; background: var(--compact-bg); border: 1px solid var(--border-color); padding: 9px; margin-top: 10px; border-radius: 8px; font-weight: bold; color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; }
 
 /* SEKMELER (GEÇMİŞ, VERESİYE, ŞABLONLAR, İSTATİSTİK) */
-.view-section { display: none; }
+.view-section { display: none; width: 100%; }
 .view-section.active { display: block; }
 
-.history-card, .panel-card { background: var(--bg-card); padding: 16px; border-radius: 16px; margin-bottom: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+.history-card, .panel-card { background: var(--bg-card); padding: 15px; border-radius: 16px; margin-bottom: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); width: 100%; }
 .history-date { font-weight: 800; font-size: 15px; color: var(--text-main); display: inline-flex; align-items: center; gap: 6px; }
 .history-total { color: #16a34a; font-size: 20px; font-weight: 800; margin-top: 6px; }
 .empty { text-align: center; color: var(--text-muted); padding: 30px 10px; font-size: 14px; grid-column: 1 / -1; }
@@ -565,6 +667,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 .collect-actions {
     display: flex;
     gap: 6px;
+    flex-wrap: wrap;
 }
 .btn-collect {
     border: none;
@@ -578,6 +681,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     align-items: center;
     justify-content: center;
     gap: 5px;
+    white-space: nowrap;
 }
 .btn-collect.nakit { background: #16a34a; }
 .btn-collect.kart { background: #2563eb; }
@@ -593,7 +697,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     border: 1px solid var(--border-color);
     background: var(--bg-card);
     color: var(--text-muted);
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
@@ -606,15 +710,16 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 }
 .stats-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
 }
 .chart-box {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 16px;
-    padding: 16px;
+    padding: 15px;
     box-shadow: var(--shadow-sm);
+    min-width: 0;
 }
 .chart-title {
     font-size: 15px;
@@ -631,6 +736,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 .bar-row-top {
     display: flex;
     justify-content: space-between;
+    gap: 8px;
     font-size: 13px;
     font-weight: 700;
     margin-bottom: 4px;
@@ -649,40 +755,61 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 }
 
 /* MOBİL SABİT BUTONLAR */
-.fixed-return-btn { position: fixed; bottom: calc(85px + env(safe-area-inset-bottom, 0px)); left: 0; width: 100%; padding: 10px 18px; display: none; justify-content: center; z-index: 95; pointer-events: none; transform: translateZ(0); }
+.fixed-return-btn { position: fixed; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; width: 100%; padding: 10px 16px; display: none; justify-content: center; z-index: 95; pointer-events: none; transform: translateZ(0); }
 .history-active-mobile .fixed-return-btn { display: flex; }
 
-.fixed-sales-btns { position: fixed; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 0; width: 100%; padding: 12px 18px; background: var(--sales-btns-bg); z-index: 85; display: flex; justify-content: center; border-top: 1px solid var(--border-color); box-shadow: 0 -4px 15px rgba(0,0,0,0.03); transform: translateZ(0); }
+.fixed-sales-btns { position: fixed; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; width: 100%; padding: 10px 16px; background: var(--sales-btns-bg); z-index: 85; display: flex; justify-content: center; border-top: 1px solid var(--border-color); box-shadow: 0 -4px 15px rgba(0,0,0,0.03); transform: translateZ(0); }
 .fixed-sales-btns-inner { max-width: 650px; width: 100%; display: flex; flex-direction: column; }
 
-.bottom-bar { position: fixed; bottom: 0; left: 0; width: 100%; padding: 12px 18px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--bottom-bg); border-top: 1px solid var(--border-color); z-index: 90; transform: translateZ(0); }
-.bottom-content { max-width: 650px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
-.bottom-label { font-size: 13px; color: var(--text-muted); font-weight: bold; }
-.bottom-total { font-size: 22px; font-weight: 900; color: #16a34a; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bottom-bg); border-top: 1px solid var(--border-color); z-index: 90; transform: translateZ(0); }
+.bottom-content { max-width: 650px; width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bottom-label { font-size: 12px; color: var(--text-muted); font-weight: bold; }
+.bottom-total { font-size: 20px; font-weight: 900; color: #16a34a; white-space: nowrap; }
 
 /* PDF ÖNİZLEME MODALI */
-#pdfPreviewModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.94); z-index: 200000; display: none; flex-direction: column; }
+#pdfPreviewModal { position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.94); z-index: 200000; display: none; flex-direction: column; }
 #pdfPreviewModal.active { display: flex; }
 .pdf-topbar { background: #0f172a; color: white; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); flex-shrink: 0; }
-.pdf-scroll-area { flex: 1; overflow-y: auto; overflow-x: auto; padding: 20px; -webkit-overflow-scrolling: touch; display: flex; justify-content: center; align-items: flex-start; }
+.pdf-scroll-area { flex: 1; overflow-y: auto; overflow-x: auto; padding: 16px; -webkit-overflow-scrolling: touch; display: flex; justify-content: center; align-items: flex-start; }
 
 #pdf-container-element {
     background: white;
     color: #0f172a;
     width: 100%;
     max-width: 800px;
-    padding: 30px;
+    padding: 24px;
     margin: 0 auto;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    box-sizing: border-box;
     text-align: left;
+}
+
+/* DAR TELEFON EKRANLARI İÇİN EK HİZALAMA (390px ve altı) */
+@media (max-width: 390px) {
+    .sale-row-split {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pay-btn {
+        font-size: 11px;
+        padding: 9px 2px;
+    }
+    .date-range-row {
+        flex-direction: column;
+    }
 }
 
 /* =========================================================
    TABLET (768px+) VE BİLGİSAYAR (1100px+) ÖZEL GÖRÜNÜM MİMARİSİ
    ========================================================= */
 @media (min-width: 768px) {
+    .glass-input, .input {
+        font-size: 14px;
+    }
+    .qty-input {
+        font-size: 15px;
+    }
+
     .login-shell {
         max-width: 880px;
         flex-direction: row;
@@ -1163,7 +1290,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
             <button class="btn-glass cancel" onclick="showPanel('panelList')">İptal</button>
         </div>
         <div class="glass-panel" id="panelLogin">
-            <h2 id="loginTitle" style="color:var(--login-text);">Şifre Girin</h2>
+            <h2 id="loginTitle" style="color:var(--login-text); word-break:break-word;">Şifre Girin</h2>
             <input type="password" id="loginPin" class="glass-input center" placeholder="6 Haneli Şifre" maxlength="6" inputmode="numeric" autocomplete="current-password" onkeydown="if(event.key === 'Enter') verifyLogin()">
             <button class="btn-glass" onclick="verifyLogin()">Giriş Yap</button>
             <button class="btn-glass cancel" onclick="showPanel('panelList')">İptal</button>
@@ -1250,8 +1377,8 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
         <div class="header">
             <div class="header-top">
                 <div style="display:flex; flex-direction:column; justify-content:center; flex:1; min-width:0;">
-                    <div id="welcomeMessage" style="font-size:24px; font-weight:900; color:#22c55e; letter-spacing:1px; transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity:1; max-height:40px; margin-bottom:2px; overflow:hidden;">HOŞGELDİNİZ</div>
-                    <h1 id="companyTitle" style="margin:0; font-size:13px; font-weight:600; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1); display:flex; align-items:center; gap:7px;">
+                    <div id="welcomeMessage" style="font-size:22px; font-weight:900; color:#22c55e; letter-spacing:1px; transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity:1; max-height:40px; margin-bottom:2px; overflow:hidden;">HOŞGELDİNİZ</div>
+                    <h1 id="companyTitle">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="16" y1="6" x2="16.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/></svg>
                         <span id="companyTitleText">Şirket Adı</span>
                     </h1>
@@ -1294,21 +1421,21 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                 <div class="breakdown-grid">
                     <div class="bk-nakit">
                         <div class="bk-title">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
                             <span>Nakit</span>
                         </div>
                         <span class="bk-val" id="hdrNakit">₺0</span>
                     </div>
                     <div class="bk-kart">
                         <div class="bk-title">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                             <span>Kart</span>
                         </div>
                         <span class="bk-val" id="hdrKart">₺0</span>
                     </div>
                     <div class="bk-veresiye" style="cursor:pointer;" onclick="switchView('veresiye')" title="Veresiye Defterini Aç">
                         <div class="bk-title">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                             <span>Veresiye</span>
                         </div>
                         <span class="bk-val" id="hdrVeresiye">₺0</span>
@@ -1387,7 +1514,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                             <span>Veresiye Defteri & Tahsilat</span>
                         </div>
-                        <div id="veresiyeTotalBadge" style="font-weight:900; color:#ef4444; font-size:16px;">Açık: ₺0,00</div>
+                        <div id="veresiyeTotalBadge" style="font-weight:900; color:#ef4444; font-size:15px;">Açık: ₺0,00</div>
                     </div>
                     <div class="search-wrapper" style="margin-bottom:12px;">
                         <span class="search-icon" style="color:var(--text-muted);">
@@ -1419,7 +1546,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                     <div class="panel-card">
                         <div style="font-weight:800; font-size:14px; margin-bottom:10px;">Yeni Ürün Şablonu Oluştur</div>
                         <div class="sale-row" style="flex-wrap:wrap;">
-                            <input type="text" id="tplName" class="input" style="flex:2; min-width:150px;" placeholder="Ürün Adı (Örn: Ekmek)">
+                            <input type="text" id="tplName" class="input" style="flex:2; min-width:140px;" placeholder="Ürün Adı (Örn: Ekmek)">
                             <input type="number" id="tplPrice" class="input" style="flex:1; min-width:95px;" placeholder="Birim Fiyat ₺">
                             <select id="tplUnit" class="input" style="flex:1; min-width:85px;">
                                 <option value="adet">Adet</option>
@@ -1480,17 +1607,17 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                             <span>Tarih Aralığı Seç ve Rapor Al</span>
                         </div>
-                        <div style="display:flex; gap:10px; margin-bottom:12px;">
-                            <div style="flex:1;">
+                        <div class="date-range-row" style="display:flex; gap:10px; margin-bottom:12px;">
+                            <div style="flex:1; min-width:0;">
                                 <span class="small-label">Başlangıç</span>
-                                <input type="date" id="repStart" class="input" style="padding:10px; font-size:13px;">
+                                <input type="date" id="repStart" class="input" style="padding:10px;">
                             </div>
-                            <div style="flex:1;">
+                            <div style="flex:1; min-width:0;">
                                 <span class="small-label">Bitiş</span>
-                                <input type="date" id="repEnd" class="input" style="padding:10px; font-size:13px;">
+                                <input type="date" id="repEnd" class="input" style="padding:10px;">
                             </div>
                         </div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;">
                             <button type="button" class="btn btn-pdf" onclick="exportRangePDF()" style="margin-bottom:0;">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                 <span>PDF İndir</span>
@@ -1964,7 +2091,7 @@ function startApp(company) {
     
     welcomeMsg.style.opacity = "1";
     welcomeMsg.style.maxHeight = "40px";
-    welcomeMsg.style.fontSize = "24px";
+    welcomeMsg.style.fontSize = "22px";
     welcomeMsg.style.marginBottom = "2px";
     compTitle.style.fontSize = "13px";
     compTitle.style.color = "#94a3b8"; 
@@ -1974,7 +2101,7 @@ function startApp(company) {
         welcomeMsg.style.maxHeight = "0px";
         welcomeMsg.style.fontSize = "0px";
         welcomeMsg.style.marginBottom = "0px";
-        compTitle.style.fontSize = "22px";
+        compTitle.style.fontSize = "clamp(17px, 4.5vw, 22px)";
         compTitle.style.color = "white"; 
     }, 2000);
     
@@ -2345,7 +2472,6 @@ function updateTemplateStock(idx, val) {
     saveTemplates(list);
     renderQuickTemplateBar();
 
-    // Bugünkü listede aynı şablona ait ürün varsa stoğunu da güncelle
     const todaySales = getTodaySales();
     let changedToday = false;
     todaySales.forEach(p => {
@@ -2488,9 +2614,9 @@ function renderTemplates() {
         return;
     }
     container.innerHTML = templates.map((tpl, idx) => `
-        <div class="panel-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:0;">
-            <div>
-                <div style="font-weight:900; font-size:16px;">${escapeHTML(tpl.name)}</div>
+        <div class="panel-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:0; flex-wrap:wrap;">
+            <div style="min-width:0; flex:1;">
+                <div style="font-weight:900; font-size:16px; word-break:break-word;">${escapeHTML(tpl.name)}</div>
                 <div style="font-size:12px; color:var(--text-muted); margin-top:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <span>Birim: <b>${tpl.unit === 'kg' ? 'Kg' : 'Adet'}</b></span>
                     ${tpl.price !== "" ? `<span>• Fiyat: <b>${money(tpl.price)}</b></span>` : ''}
@@ -2501,7 +2627,7 @@ function renderTemplates() {
                     </span>
                 </div>
             </div>
-            <div style="display:flex; gap:8px; align-items:center;">
+            <div style="display:flex; gap:8px; align-items:center; flex-shrink:0;">
                 <button type="button" class="btn-collect nakit" onclick="addProductFromTemplate('${tpl.id}')">+ Bugüne Ekle</button>
                 <button type="button" class="delete-btn" onclick="deleteTemplate(${idx})" title="Şablonu Sil">${ICONS.trash}</button>
             </div>
@@ -2627,7 +2753,6 @@ function executeSaveTransaction(pIndex) {
         product.stock = Math.max(0, Number(product.stock) - soldQty);
     }
 
-    // Eşleşen ürün şablonunun stoğundan da eksilt
     syncTemplateStockDelta(product, -soldQty);
 
     product.transactions.push({
@@ -2686,8 +2811,8 @@ function openTxDetails(pIndex, tIndex, dayKey = null) {
     
     document.getElementById("txDetailTitle").innerText = `${prod.name} (${formatDate(activeTxDay)})`;
     document.getElementById("txDetailContent").innerHTML = `
-        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:8px;">
-            <span style="color:var(--text-muted);">Müşteri:</span> <span>${tx.customer ? escapeHTML(tx.customer) : '<span style="font-style:italic; color:var(--text-muted);">Belirtilmedi</span>'}</span>
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:8px; gap:10px;">
+            <span style="color:var(--text-muted);">Müşteri:</span> <span style="text-align:right;">${tx.customer ? escapeHTML(tx.customer) : '<span style="font-style:italic; color:var(--text-muted);">Belirtilmedi</span>'}</span>
         </div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:8px; margin-bottom:8px;">
             <span style="color:var(--text-muted);">Miktar:</span> <span>${tx.quantity} ${tx.unit}</span>
@@ -2822,15 +2947,15 @@ function renderVeresiye() {
         filteredOpen.forEach(item => {
             html += `
                 <div class="veresiye-row-card">
-                    <div style="cursor:pointer;" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')">
-                        <div style="font-weight:900; font-size:15px;">${escapeHTML(item.customer)}</div>
-                        <div style="font-size:12px; color:var(--text-muted); margin-top:4px; display:flex; align-items:center; gap:5px;">
+                    <div style="cursor:pointer; min-width:0; flex:1;" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')">
+                        <div style="font-weight:900; font-size:15px; word-break:break-word;">${escapeHTML(item.customer)}</div>
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:4px; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                             ${ICONS.calendar}
                             <span>${formatDate(item.day)} • <b>${escapeHTML(item.productName)}</b> (${item.quantity} ${item.unit})</span>
                         </div>
                     </div>
-                    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                        <div style="font-weight:900; font-size:17px; color:#ef4444;">${money(item.total)}</div>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <div style="font-weight:900; font-size:16px; color:#ef4444;">${money(item.total)}</div>
                         <div class="collect-actions">
                             <button type="button" class="btn-collect nakit" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'nakit')">${ICONS.cash}<span>Nakit Al</span></button>
                             <button type="button" class="btn-collect kart" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'kart')">${ICONS.card}<span>Kart Al</span></button>
@@ -2846,8 +2971,8 @@ function renderVeresiye() {
         collectedList.slice(0, 20).forEach(item => {
             html += `
                 <div class="veresiye-row-card collected" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')" style="cursor:pointer;">
-                    <div>
-                        <div style="font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px;">
+                    <div style="min-width:0; flex:1;">
+                        <div style="font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                             <span>${escapeHTML(item.customer)}</span>
                             <span style="color:#16a34a; font-size:11px; display:inline-flex; align-items:center; gap:3px;">${ICONS.check}<span>Tahsil Edildi</span></span>
                         </div>
@@ -2971,18 +3096,18 @@ function renderStats() {
         .slice(0, 5);
 
     container.innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:14px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:14px;">
             <div class="chart-box">
                 <div class="small-label">DÖNEM CİROSU</div>
-                <div style="font-size:21px; font-weight:900; color:#16a34a;">${money(totalRev)}</div>
+                <div style="font-size:20px; font-weight:900; color:#16a34a;">${money(totalRev)}</div>
             </div>
             <div class="chart-box">
                 <div class="small-label">İŞLEM ADEDİ</div>
-                <div style="font-size:21px; font-weight:900;">${totalTxCount} Satış</div>
+                <div style="font-size:20px; font-weight:900;">${totalTxCount} Satış</div>
             </div>
             <div class="chart-box">
                 <div class="small-label">ORTALAMA SEPET</div>
-                <div style="font-size:21px; font-weight:900; color:#3b82f6;">${money(avgBasket)}</div>
+                <div style="font-size:20px; font-weight:900; color:#3b82f6;">${money(avgBasket)}</div>
             </div>
         </div>
 
@@ -3029,9 +3154,9 @@ function renderStats() {
                 ${topCustomers.length === 0
                     ? `<div style="color:var(--text-muted); font-size:13px;">Müşteri adı girilmiş kayıt bulunamadı.</div>`
                     : topCustomers.map(([cName, sum]) => `
-                        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:13px; font-weight:700;">
-                            <span>${escapeHTML(cName)}</span>
-                            <span style="color:#16a34a;">${money(sum)}</span>
+                        <div style="display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:13px; font-weight:700;">
+                            <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHTML(cName)}</span>
+                            <span style="color:#16a34a; flex-shrink:0;">${money(sum)}</span>
                         </div>
                     `).join('')
                 }
@@ -3222,13 +3347,13 @@ function renderSales() {
                             oninput="updateDraft(${pIndex}, 'customer', this.value)">
                     </div>
                     
-                    <div class="sale-row">
-                        <div style="flex:1;">
+                    <div class="sale-row sale-row-split">
+                        <div style="flex:0.85; min-width:0;">
                             <span class="small-label">Birim Fiyat</span>
                             <input class="input" type="number" inputmode="decimal" placeholder="₺" value="${draft.price || ""}" 
                                 oninput="updateDraft(${pIndex}, 'price', this.value)">
                         </div>
-                        <div style="flex:1;">
+                        <div style="flex:1.15; min-width:0;">
                             <span class="small-label">Miktar</span>
                             <div class="unit-qty-group">
                                 <select class="unit-select" onchange="updateDraft(${pIndex}, 'unit', this.value)">
@@ -3254,10 +3379,10 @@ function renderSales() {
                         </div>
                     </div>
 
-                    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--border-color); padding-top:10px;">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:12px; font-weight:700; color:var(--text-muted);">+ Nakliye:</span>
-                            <input class="input" style="width:75px; padding:8px 10px; font-size:13px;" type="number" placeholder="₺0" value="${draft.shipping || ''}" oninput="updateDraft(${pIndex}, 'shipping', this.value)">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; border-top:1px dashed var(--border-color); padding-top:10px;">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="font-size:12px; font-weight:700; color:var(--text-muted); white-space:nowrap;">+ Nakliye:</span>
+                            <input class="input" style="width:76px; padding:7px 9px;" type="number" placeholder="₺0" value="${draft.shipping || ''}" oninput="updateDraft(${pIndex}, 'shipping', this.value)">
                         </div>
                         <div class="line-total" id="draft-total-${pIndex}">${money(draftTotal)}</div>
                     </div>
@@ -3271,13 +3396,13 @@ function renderSales() {
                     <div class="tx-list">
                         ${txs.map((tx, tIndex) => `
                             <div class="compact-tx" onclick="openTxDetails(${pIndex}, ${tIndex}, '${todayKey}')">
-                                <div style="display:flex; align-items:center; gap:6px; overflow:hidden;">
+                                <div style="display:flex; align-items:center; gap:6px; overflow:hidden; min-width:0;">
                                     <div class="pay-dot ${tx.paymentMethod}"></div>
                                     <span style="font-weight:700; font-size:13px; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                                         ${tx.customer ? escapeHTML(tx.customer) : '<span style="font-style:italic; color:var(--text-muted);">Müşterisiz</span>'}
                                     </span>
                                 </div>
-                                <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                                <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                                     <span style="font-size:11px; font-weight:700; color:var(--text-muted);">${tx.quantity} ${tx.unit}</span>
                                     <span style="font-weight:900; font-size:13px; color:var(--text-main);">${money((Number(tx.price)*Number(tx.quantity)) + Number(tx.shipping || 0))}</span>
                                 </div>
@@ -3334,16 +3459,16 @@ function renderHistory() {
                 txCount++;
                 let custInfo = tx.customer ? `<span style="color:var(--text-muted); font-size:11px;">(${escapeHTML(tx.customer)})</span>` : '';
                 let shipInfo = tx.shipping ? `<span style="color:#f59e0b; font-size:11px;"> +₺${tx.shipping} Nak.</span>` : '';
-                detailsHtml += `<div onclick="openTxDetails(${pIdx}, ${tIdx}, '${day}')" style="cursor:pointer; border-bottom:1px solid var(--border-color); padding:8px 0; display:flex; justify-content:space-between; align-items:center;">
-                    <div style="line-height:1.2;"><b>${escapeHTML(p.name||"İsimsiz Ürün")}</b> ${custInfo} <br> <span style="font-size:11px; color:var(--text-muted);">${tx.quantity} ${tx.unit} • ${tx.paymentMethod.toUpperCase()} ${shipInfo}</span></div>
-                    <div style="font-weight:700;">${money(t)}</div>
+                detailsHtml += `<div onclick="openTxDetails(${pIdx}, ${tIdx}, '${day}')" style="cursor:pointer; border-bottom:1px solid var(--border-color); padding:8px 0; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div style="line-height:1.3; min-width:0;"><b>${escapeHTML(p.name||"İsimsiz Ürün")}</b> ${custInfo} <br> <span style="font-size:11px; color:var(--text-muted);">${tx.quantity} ${tx.unit} • ${tx.paymentMethod.toUpperCase()} ${shipInfo}</span></div>
+                    <div style="font-weight:700; flex-shrink:0;">${money(t)}</div>
                 </div>`;
             });
         });
 
         const card = document.createElement("div"); card.className = "history-card";
         card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div class="history-date">${ICONS.calendar}<span>${formatDate(day)}</span></div>
                 <button type="button" class="btn-small-pdf" onclick="generatePDF('${day}', '${day}')">${ICONS.fileText}<span>PDF Raporu</span></button>
             </div>
