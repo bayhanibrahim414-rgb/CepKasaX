@@ -704,7 +704,27 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 }
 .veresiye-row-card.collected {
     border-left-color: #22c55e;
-    opacity: 0.85;
+    opacity: 0.9;
+}
+.veresiye-info-col {
+    flex: 1 1 210px;
+    min-width: 0;
+}
+.veresiye-cust-name {
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--text-main);
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+}
+.veresiye-actions-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
 }
 .collect-actions {
     display: flex;
@@ -727,6 +747,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
 }
 .btn-collect.nakit { background: #16a34a; }
 .btn-collect.kart { background: #2563eb; }
+.btn-collect.veresiye { background: #ef4444; }
 
 /* İSTATİSTİK KARTLARI VE GRAFİKLER */
 .stats-filter-bar {
@@ -778,7 +799,24 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     color: var(--text-main);
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 7px;
+    flex-wrap: wrap;
+}
+.chart-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+}
+.chart-scroll-wrap::-webkit-scrollbar {
+    height: 6px;
+}
+.chart-scroll-wrap::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 999px;
 }
 .bar-row {
     margin-bottom: 10px;
@@ -1250,6 +1288,16 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
                 </button>
             </div>
         </div>
+        <div id="txRevertVeresiyeBox" style="display:none; background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.35); padding:12px; border-radius:14px; margin-bottom:14px;">
+            <div style="font-size:12px; font-weight:800; color:#d97706; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span>Ödeme Tipini Düzelt:</span>
+            </div>
+            <button type="button" class="btn-collect veresiye" style="width:100%; padding:10px;" onclick="revertActiveTxToVeresiye()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Tekrar Veresiyeye Çevir</span>
+            </button>
+        </div>
         <div class="modal-buttons" style="display:flex; flex-direction:column; gap:8px;">
             <button class="btn-glass danger" style="margin-bottom:0;" onclick="deleteActiveTx()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -1260,7 +1308,7 @@ body.dark-mode .btn-add { background: #22c55e; color: #052e16; }
     </div>
 </div>
 
-<!-- ŞİFRE/İSİM/TEMA AYARLARI PENCERESİ (TEK TEMA DEĞİŞTİR BUTONU BURADA) -->
+<!-- ŞİFRE/İSİM/TEMA AYARLARI PENCERESİ -->
 <div id="settingsModal" class="modal-overlay">
     <div class="glass-panel modal-panel active" style="background:var(--bg-card); border:1px solid var(--border-color);">
         <h2 id="settingsTitle" style="margin-top:0;">Ayarlar</h2>
@@ -1766,7 +1814,7 @@ const ICONS = {
     moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
 };
 
-// TEMA YÖNETİMİ (YALNIZCA AYARLAR MODALI İÇİNDEKİ TEK BUTON)
+// TEMA YÖNETİMİ
 function updateSingleThemeButtonUI(theme) {
     const labelEl = document.getElementById("singleThemeLabel");
     if (!labelEl) return;
@@ -2893,8 +2941,14 @@ function openTxDetails(pIndex, tIndex, dayKey = null) {
     `;
 
     const collectBox = document.getElementById("txVeresiyeCollectBox");
-    if (tx.paymentMethod === 'veresiye') collectBox.style.display = "block";
-    else collectBox.style.display = "none";
+    const revertBox = document.getElementById("txRevertVeresiyeBox");
+    if (tx.paymentMethod === 'veresiye') {
+        collectBox.style.display = "block";
+        if (revertBox) revertBox.style.display = "none";
+    } else {
+        collectBox.style.display = "none";
+        if (revertBox) revertBox.style.display = "block";
+    }
 
     document.getElementById("txDetailModal").classList.add("active");
 }
@@ -2916,6 +2970,19 @@ function collectVeresiyeEntry(dayKey, pIndex, tIndex, targetMethod) {
 function collectActiveTx(targetMethod) {
     collectVeresiyeEntry(activeTxDay, activeTxPIndex, activeTxTIndex, targetMethod);
     closeTxModal();
+}
+
+function revertActiveTxToVeresiye() {
+    const data = getData();
+    const dayProducts = data[activeTxDay];
+    if (!dayProducts || !dayProducts[activeTxPIndex] || !dayProducts[activeTxPIndex].transactions[activeTxTIndex]) return;
+    const tx = dayProducts[activeTxPIndex].transactions[activeTxTIndex];
+    tx.paymentMethod = 'veresiye';
+    tx.wasVeresiye = false;
+    tx.collectedAt = "";
+    saveDaySales(activeTxDay, dayProducts, false);
+    closeTxModal();
+    refreshActiveViews();
 }
 
 function deleteActiveTx() {
@@ -3008,15 +3075,15 @@ function renderVeresiye() {
         filteredOpen.forEach(item => {
             html += `
                 <div class="veresiye-row-card">
-                    <div style="cursor:pointer; min-width:0; flex:1;" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')">
-                        <div style="font-weight:900; font-size:15px; word-break:break-word;">${escapeHTML(item.customer)}</div>
+                    <div class="veresiye-info-col" style="cursor:pointer;" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')">
+                        <div class="veresiye-cust-name">${escapeHTML(item.customer)}</div>
                         <div style="font-size:12px; color:var(--text-muted); margin-top:4px; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                             ${ICONS.calendar}
                             <span>${formatDate(item.day)} • <b>${escapeHTML(item.productName)}</b> (${item.quantity} ${item.unit})</span>
                         </div>
                     </div>
-                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                        <div style="font-weight:900; font-size:16px; color:#ef4444;">${money(item.total)}</div>
+                    <div class="veresiye-actions-col">
+                        <div style="font-weight:900; font-size:16px; color:#ef4444; white-space:nowrap;">${money(item.total)}</div>
                         <div class="collect-actions">
                             <button type="button" class="btn-collect nakit" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'nakit')">${ICONS.cash}<span>Nakit Al</span></button>
                             <button type="button" class="btn-collect kart" onclick="collectVeresiyeEntry('${item.day}', ${item.pIdx}, ${item.tIdx}, 'kart')">${ICONS.card}<span>Kart Al</span></button>
@@ -3032,8 +3099,8 @@ function renderVeresiye() {
         collectedList.slice(0, 20).forEach(item => {
             html += `
                 <div class="veresiye-row-card collected" onclick="openTxDetails(${item.pIdx}, ${item.tIdx}, '${item.day}')" style="cursor:pointer;">
-                    <div style="min-width:0; flex:1;">
-                        <div style="font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <div class="veresiye-info-col">
+                        <div class="veresiye-cust-name" style="font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                             <span>${escapeHTML(item.customer)}</span>
                             <span style="color:#16a34a; font-size:11px; display:inline-flex; align-items:center; gap:3px;">${ICONS.check}<span>Tahsil Edildi</span></span>
                         </div>
@@ -3041,7 +3108,7 @@ function renderVeresiye() {
                             ${formatDate(item.day)} • ${escapeHTML(item.productName)} (${item.quantity} ${item.unit})
                         </div>
                     </div>
-                    <div style="font-weight:800; font-size:15px; color:#16a34a;">${money(item.total)}</div>
+                    <div style="font-weight:800; font-size:15px; color:#16a34a; white-space:nowrap;">${money(item.total)}</div>
                 </div>
             `;
         });
@@ -3126,12 +3193,12 @@ function renderStats() {
     const pctKart = totalRev > 0 ? Math.round((totalKart / totalRev) * 100) : 0;
     const pctVeresiye = totalRev > 0 ? Math.max(0, 100 - pctNakit - pctKart) : 0;
 
-    const chartDays = dailyTotals.slice(-10);
+    const chartDays = dailyTotals;
     const maxDayVal = Math.max(...chartDays.map(d => d.total), 1);
-    const svgW = 560;
+    const barSlot = 64;
+    const barWidth = 34;
+    const svgW = Math.max(320, chartDays.length * barSlot);
     const svgH = 190;
-    const barSlot = svgW / Math.max(chartDays.length, 1);
-    const barWidth = Math.min(38, barSlot * 0.58);
 
     const barsSvg = chartDays.map((item, idx) => {
         const barH = Math.max(6, Math.round((item.total / maxDayVal) * 125));
@@ -3174,15 +3241,20 @@ function renderStats() {
 
         <div class="stats-grid">
             <div class="chart-box">
-                <h3 class="chart-title">${ICONS.trendUp}<span>Günlük Ciro Trendi</span></h3>
-                <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; height:auto; overflow:visible;">
-                    <line x1="0" y1="148" x2="${svgW}" y2="148" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1" />
-                    ${barsSvg}
-                </svg>
+                <h3 class="chart-title">
+                    <span class="inline-ico-label">${ICONS.trendUp}<span>Günlük Ciro Trendi (${chartDays.length} Gün)</span></span>
+                    ${chartDays.length > 5 ? `<span style="font-size:11px; font-weight:600; color:var(--text-muted);">Sağa / Sola Kaydırın</span>` : ''}
+                </h3>
+                <div class="chart-scroll-wrap" id="dailyTrendScrollWrap">
+                    <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block; overflow:visible;">
+                        <line x1="0" y1="148" x2="${svgW}" y2="148" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1" />
+                        ${barsSvg}
+                    </svg>
+                </div>
             </div>
 
             <div class="chart-box">
-                <h3 class="chart-title">${ICONS.card}<span>Ödeme Yöntemi Dağılımı</span></h3>
+                <h3 class="chart-title"><span class="inline-ico-label">${ICONS.card}<span>Ödeme Yöntemi Dağılımı</span></span></h3>
                 <div class="bar-row">
                     <div class="bar-row-top"><span class="inline-ico-label">${ICONS.cash}<span>Nakit (%${pctNakit})</span></span><span>${money(totalNakit)}</span></div>
                     <div class="bar-track"><div class="bar-fill" style="width:${pctNakit}%; background:#22c55e;"></div></div>
@@ -3198,7 +3270,7 @@ function renderStats() {
             </div>
 
             <div class="chart-box">
-                <h3 class="chart-title">${ICONS.award}<span>En Çok Ciro Getiren Ürünler</span></h3>
+                <h3 class="chart-title"><span class="inline-ico-label">${ICONS.award}<span>En Çok Ciro Getiren Ürünler</span></span></h3>
                 ${topProducts.map(([name, info]) => {
                     const pct = Math.round((info.revenue / maxProdRev) * 100);
                     return `
@@ -3211,7 +3283,7 @@ function renderStats() {
             </div>
 
             <div class="chart-box">
-                <h3 class="chart-title">${ICONS.users}<span>En Aktif Müşteriler</span></h3>
+                <h3 class="chart-title"><span class="inline-ico-label">${ICONS.users}<span>En Aktif Müşteriler</span></span></h3>
                 ${topCustomers.length === 0
                     ? `<div style="color:var(--text-muted); font-size:13px;">Müşteri adı girilmiş kayıt bulunamadı.</div>`
                     : topCustomers.map(([cName, sum]) => `
@@ -3224,6 +3296,11 @@ function renderStats() {
             </div>
         </div>
     `;
+
+    const scrollWrap = document.getElementById("dailyTrendScrollWrap");
+    if (scrollWrap) {
+        scrollWrap.scrollLeft = scrollWrap.scrollWidth;
+    }
 }
 
 /* =========================================================
